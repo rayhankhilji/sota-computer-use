@@ -10,6 +10,14 @@ Tasks: 61 (seeded per-site sample, seed 42), from 467 eligible of 643.
 | **browser-use** | 57/61 (93.4%) | 84.3%–97.4% | $0.065 | $0.069 | 26s | 40s | 5.7 | 4.9 | 44,928 | 1,415 |
 | **claude-computer-use** | 50/61 (82.0%) | 70.5%–89.6% | $0.127 | $0.155 | 39s | 50s | 7.0 | 19.2 | 104,289 | 1,307 |
 
+### How agents got their answers
+
+| Agent | Left the task's site | Used raw HTTP from code | Runs with <3 judge screenshots |
+|---|---|---|---|
+| scu | 9.8% | 0.0% | 10 |
+| browser-use | 9.8% | 24.6% | 13 |
+| claude-computer-use | 9.8% | 0.0% | 1 |
+
 ### Excluding 15 tasks where any agent reported a bot wall
 
 | Agent | Success | 95% CI |

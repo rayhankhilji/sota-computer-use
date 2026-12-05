@@ -41,6 +41,24 @@ function mcnemar(b: number, c: number): number {
   }
   return Math.min(1, (2 * p) / 2 ** n);
 }
+/** Registrable-ish domain: the last two labels (three for co.uk-style suffixes). */
+const site = (u: string) => {
+  try {
+    const h = new URL(u).hostname.replace(/^www\./, "").split(".");
+    return h.slice(h.length > 2 && h[h.length - 2]!.length <= 3 ? -3 : -2).join(".");
+  } catch {
+    return "";
+  }
+};
+/** Did the agent leave the task's site, or fetch over raw HTTP instead of the browser? */
+function offSite(r: Row): { offSite: boolean; rawHttp: boolean } {
+  const home = site(r.task.startUrl);
+  const urls = r.history.join(" ").match(/https?:\/\/[^\s"'\\)]+/g) ?? [];
+  return {
+    offSite: urls.some((u) => site(u) !== "" && site(u) !== home),
+    rawHttp: r.history.some((h) => /http_get\(|requests\.get\(|urllib|fetch\(/.test(h)),
+  };
+}
 const pct = (x: number) => `${(100 * x).toFixed(1)}%`;
 const usd = (x: number) => `$${x.toFixed(3)}`;
 const sec = (ms: number) => `${(ms / 1000).toFixed(0)}s`;
@@ -94,6 +112,9 @@ async function main() {
       inputTokensMean: mean(tokIn),
       outputTokensMean: mean(rows.map((r) => r.usage.outputTokens)),
       noAnswer: rows.filter((r) => !r.answer).length,
+      offSite: rows.filter((r) => offSite(r).offSite).length / rows.length,
+      rawHttp: rows.filter((r) => offSite(r).rawHttp).length / rows.length,
+      fewShots: rows.filter((r) => r.screenshots < 3).length,
       harnessErrors: rows.filter((r) => r.error?.startsWith("harness")).length,
     };
   });
@@ -157,6 +178,9 @@ async function main() {
     L.push(
       `| **${s.agent}** | ${s.passed}/${s.n} (${pct(s.successRate)}) | ${pct(s.ci95[0])}–${pct(s.ci95[1])} | ${usd(s.costMean)} | ${usd(s.costPerSuccess)} | ${sec(s.wallMedian)} | ${sec(s.wallMean)} | ${s.turnsMean.toFixed(1)} | ${s.actionsMean.toFixed(1)} | ${Math.round(s.inputTokensMean).toLocaleString()} | ${Math.round(s.outputTokensMean).toLocaleString()} |`,
     );
+  L.push("", "### How agents got their answers", "");
+  L.push("| Agent | Left the task's site | Used raw HTTP from code | Runs with <3 judge screenshots |", "|---|---|---|---|");
+  for (const s of summary) L.push(`| ${s.agent} | ${pct(s.offSite)} | ${pct(s.rawHttp)} | ${s.fewShots} |`);
   L.push("", `### Excluding ${walled.length} tasks where any agent reported a bot wall`, "");
   L.push("| Agent | Success | 95% CI |", "|---|---|---|");
   for (const s of cleanSummary) L.push(`| ${s.agent} | ${s.passed}/${s.n} (${pct(s.successRate)}) | ${pct(s.ci95[0])}–${pct(s.ci95[1])} |`);

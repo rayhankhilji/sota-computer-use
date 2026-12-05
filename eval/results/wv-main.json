@@ -168,6 +168,9 @@
       "inputTokensMean": 67860.19672131147,
       "outputTokensMean": 1131.672131147541,
       "noAnswer": 13,
+      "offSite": 0.09836065573770492,
+      "rawHttp": 0,
+      "fewShots": 10,
       "harnessErrors": 2
     },
     {
@@ -190,6 +193,9 @@
       "inputTokensMean": 44928.311475409835,
       "outputTokensMean": 1414.7868852459017,
       "noAnswer": 0,
+      "offSite": 0.09836065573770492,
+      "rawHttp": 0.2459016393442623,
+      "fewShots": 13,
       "harnessErrors": 0
     },
     {
@@ -212,6 +218,9 @@
       "inputTokensMean": 104289.27868852459,
       "outputTokensMean": 1307.049180327869,
       "noAnswer": 2,
+      "offSite": 0.09836065573770492,
+      "rawHttp": 0,
+      "fewShots": 1,
       "harnessErrors": 0
     }
   ],
