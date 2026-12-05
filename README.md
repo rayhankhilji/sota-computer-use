@@ -12,6 +12,15 @@ Most computer-use agents run the same loop: screenshot → large model → one a
 
 The organising idea is one loop borrowed from predictive coding, branch prediction, and JIT compilers: **predict, act cheaply, and pay for intelligence only when the prediction fails.** See [`docs/DESIGN.md`](docs/DESIGN.md) for the full argument and roadmap.
 
+## Live-web results (WebVoyager)
+
+On 60 held-out WebVoyager tasks, with the same model (Claude Opus 5.5), browser and judge for every agent:
+- **Browser Use:** 90.0%.
+- **Claude computer use:** 83.3%.
+- **This agent (v4):** 81.7%, the fastest of the three (27s median).
+
+On the 48 tasks without bot walls the order changes: computer use 93.8%, this agent 89.6%, Browser Use 87.5%. Browser Use's lead on walled sites comes from fetching raw HTML around Cloudflare challenges. Full method, caveats and history: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+
 ## Results so far (offline benchmark)
 
 `npm run bench` runs the "create a contact" task family against a local CRM fixture with realistic async behaviour (debounced search, 300 ms API latency, redirect after save), then ships a "v2" UI that renames the Save button.
