@@ -1,0 +1,179 @@
+{
+  "config": {
+    "run": "pilot",
+    "tasks": "Apple--25,Google Search--0,Wolfram Alpha--20",
+    "concurrency": "9",
+    "agents": "scu,claude-computer-use,browser-use",
+    "per-site": "3",
+    "model": "claude-opus-5-5",
+    "judge-model": "claude-opus-5-5",
+    "effort": "medium",
+    "max-turns": "30",
+    "deadline-min": "8",
+    "seed": "42",
+    "rejudge": false,
+    "taskIds": [
+      "Apple--25",
+      "Google Search--0",
+      "Wolfram Alpha--20"
+    ],
+    "datasetStats": {
+      "total": 643,
+      "removedByPatch": 53,
+      "rewritten": 68,
+      "blockedSite": 78,
+      "dated": 45,
+      "eligible": 467
+    },
+    "startedAt": "2026-12-05T15:04:36.197Z"
+  },
+  "tasks": [
+    "Apple--25",
+    "Google Search--0",
+    "Wolfram Alpha--20"
+  ],
+  "summary": [
+    {
+      "agent": "scu",
+      "n": 3,
+      "passed": 3,
+      "successRate": 1,
+      "ci95": [
+        0.43849391955098227,
+        1
+      ],
+      "costTotal": 0.10718,
+      "costMean": 0.035726666666666664,
+      "costMedian": 0.038618400000000004,
+      "costPerSuccess": 0.035726666666666664,
+      "wallMean": 17613.363654999997,
+      "wallMedian": 17949.762158999998,
+      "turnsMean": 3.3333333333333335,
+      "actionsMean": 2.3333333333333335,
+      "inputTokensMean": 12205.333333333334,
+      "outputTokensMean": 453.6666666666667,
+      "noAnswer": 0,
+      "harnessErrors": 0
+    },
+    {
+      "agent": "browser-use",
+      "n": 3,
+      "passed": 3,
+      "successRate": 1,
+      "ci95": [
+        0.43849391955098227,
+        1
+      ],
+      "costTotal": 0.0906174,
+      "costMean": 0.0302058,
+      "costMedian": 0.0302404,
+      "costPerSuccess": 0.0302058,
+      "wallMean": 25046.198255,
+      "wallMedian": 24012.055465,
+      "turnsMean": 2.3333333333333335,
+      "actionsMean": 1.3333333333333333,
+      "inputTokensMean": 8975.666666666666,
+      "outputTokensMean": 357.6666666666667,
+      "noAnswer": 0,
+      "harnessErrors": 0
+    },
+    {
+      "agent": "claude-computer-use",
+      "n": 3,
+      "passed": 2,
+      "successRate": 0.6666666666666666,
+      "ci95": [
+        0.2076549551264879,
+        0.9385096847238394
+      ],
+      "costTotal": 0.1716084,
+      "costMean": 0.0572028,
+      "costMedian": 0.0463114,
+      "costPerSuccess": 0.0858042,
+      "wallMean": 21378.595394333333,
+      "wallMedian": 22431.556831,
+      "turnsMean": 3,
+      "actionsMean": 6,
+      "inputTokensMean": 24651.333333333332,
+      "outputTokensMean": 390.6666666666667,
+      "noAnswer": 0,
+      "harnessErrors": 0
+    }
+  ],
+  "walled": [
+    "Google Search--0"
+  ],
+  "cleanSummary": [
+    {
+      "agent": "scu",
+      "n": 2,
+      "passed": 2,
+      "successRate": 1,
+      "ci95": [
+        0.34237195288961925,
+        1
+      ]
+    },
+    {
+      "agent": "browser-use",
+      "n": 2,
+      "passed": 2,
+      "successRate": 1,
+      "ci95": [
+        0.34237195288961925,
+        1
+      ]
+    },
+    {
+      "agent": "claude-computer-use",
+      "n": 2,
+      "passed": 2,
+      "successRate": 1,
+      "ci95": [
+        0.34237195288961925,
+        1
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "other": "browser-use",
+      "onlyScu": 0,
+      "onlyOther": 0,
+      "p": 1,
+      "bothPassed": 3,
+      "speedupGeo": 1.415469062516522,
+      "costRatioGeo": 0.8650553123069336
+    },
+    {
+      "other": "claude-computer-use",
+      "onlyScu": 1,
+      "onlyOther": 0,
+      "p": 1,
+      "bothPassed": 2,
+      "speedupGeo": 1.1585448799437454,
+      "costRatioGeo": 1.9065530838409648
+    }
+  ],
+  "bySite": [
+    {
+      "site": "Apple",
+      "scu": "1/1",
+      "browser-use": "1/1",
+      "claude-computer-use": "1/1"
+    },
+    {
+      "site": "Google Search",
+      "scu": "1/1",
+      "browser-use": "1/1",
+      "claude-computer-use": "0/1"
+    },
+    {
+      "site": "Wolfram Alpha",
+      "scu": "1/1",
+      "browser-use": "1/1",
+      "claude-computer-use": "1/1"
+    }
+  ],
+  "judgeCost": 0.270932
+}

@@ -37,6 +37,8 @@ globalThis.__name = globalThis.__name || ((f) => f);
     return id;
   };
   window.clearTimeout = function (id) { state.pending.delete(id); return _clear.call(window, id); };
+  // Keep the agent in one tab: popups open in place.
+  window.open = function (url) { if (url) location.href = String(url); return window; };
   const start = () => {
     const mo = new MutationObserver((records) => {
       for (const r of records) {
@@ -149,11 +151,21 @@ export function snapshotInPage(): Observation {
     return clean(title);
   };
 
+  // Only describe a window around the viewport (one screen above, two below);
+  // the agent scrolls to see more. Keeps observations bounded on huge pages.
+  const vh = window.innerHeight || 800;
+  const near = (el: Element): boolean => {
+    const r = el.getBoundingClientRect();
+    return r.bottom > -vh && r.top < vh * 3;
+  };
+  const MAX_ELEMENTS = 250;
   const elements: Observation["elements"] = [];
   const interactiveSet = new Set<Element>();
   for (const el of Array.from(document.querySelectorAll(INTERACTIVE))) {
     if (!visible(el)) continue;
     interactiveSet.add(el);
+    if (!near(el) || elements.length >= MAX_ELEMENTS) continue;
+    if (el.tagName === "A" && el.getAttribute("target") === "_blank") el.setAttribute("target", "_self");
     let id = el.getAttribute("data-scu");
     if (!id) {
       id = String(++scu.counter);
@@ -200,23 +212,36 @@ export function snapshotInPage(): Observation {
     return false;
   };
   const SKIP = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE", "OPTION", "SELECT", "TEXTAREA"]);
+  let chars = 0;
+  const MAX_TEXT_CHARS = 9000;
   const walk = (el: Element): void => {
-    if (SKIP.has(el.tagName) || !visible(el)) return;
+    if (chars > MAX_TEXT_CHARS || SKIP.has(el.tagName) || !visible(el)) return;
+    const r = el.getBoundingClientRect();
+    if (r.bottom < -vh || r.top > vh * 3) return;
     if (el.tagName === "TR") {
       const cells = Array.from(el.children).map((c) => clean((c as HTMLElement).innerText, 60));
       const row = cells.filter(Boolean).join(" | ");
-      if (row) text.push(row);
+      if (row) {
+        text.push(row);
+        chars += row.length;
+      }
       return;
     }
     if (!insideInteractive(el)) {
       let own = "";
       for (const n of Array.from(el.childNodes)) if (n.nodeType === Node.TEXT_NODE) own += n.textContent;
-      const t = clean(own, 200);
-      if (t.length > 1) text.push(t);
+      const t = clean(own, 300);
+      if (t.length > 1) {
+        text.push(t);
+        chars += t.length;
+      }
     }
     for (const c of Array.from(el.children)) walk(c);
   };
   if (document.body) walk(document.body);
 
-  return { url: location.href, title: document.title, elements, text: text.slice(0, 200) };
+  const sh = document.documentElement.scrollHeight;
+  const below = Math.max(0, sh - (window.scrollY + vh));
+  const view = `scrolled ${Math.round(window.scrollY)}px of ${sh}px` + (below > 50 ? `, ${Math.round(below / vh * 10) / 10} screens more below` : ", at bottom");
+  return { url: location.href, title: document.title, elements, text: text.slice(0, 250), view };
 }

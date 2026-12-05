@@ -18,7 +18,9 @@ export function renderElement(e: ElementInfo): string {
 }
 
 export function renderFull(o: Observation): string {
-  const lines = [`PAGE ${o.url}`, `TITLE ${o.title}`, "ELEMENTS"];
+  const lines = [`PAGE ${o.url}`, `TITLE ${o.title}`];
+  if (o.view) lines.push(`VIEW ${o.view}`);
+  lines.push("ELEMENTS");
   for (const e of o.elements) lines.push(renderElement(e));
   if (o.text.length) {
     lines.push("TEXT");
@@ -46,6 +48,7 @@ export interface Delta {
   textAdded: string[];
   textRemoved: string[];
   urlChanged: boolean;
+  viewChanged: boolean;
 }
 
 export function diff(prev: Observation, next: Observation): Delta {
@@ -71,13 +74,14 @@ export function diff(prev: Observation, next: Observation): Delta {
   const textRemoved: string[] = [];
   for (const [t, n] of ta) for (let i = 0; i < n - (tb.get(t) ?? 0); i++) textAdded.push(t);
   for (const [t, n] of tb) for (let i = 0; i < n - (ta.get(t) ?? 0); i++) textRemoved.push(t);
-  return { keyframe, added, removed, changed, textAdded, textRemoved, urlChanged: prev.url !== next.url };
+  return { keyframe, added, removed, changed, textAdded, textRemoved, urlChanged: prev.url !== next.url, viewChanged: prev.view !== next.view };
 }
 
 export function isEmptyDelta(d: Delta): boolean {
   return (
     !d.keyframe &&
     !d.urlChanged &&
+    !d.viewChanged &&
     !d.added.length &&
     !d.removed.length &&
     !d.changed.length &&
@@ -98,6 +102,7 @@ export function renderDelta(prev: Observation, next: Observation): string {
   if (isEmptyDelta(d)) return "NO CHANGE";
   const lines = [d.urlChanged ? `PAGE ${next.url} (same page, new URL)` : "SAME PAGE"];
   if (next.title !== prev.title) lines.push(`TITLE ${next.title}`);
+  if (next.view && next.view !== prev.view) lines.push(`VIEW ${next.view}`);
   for (const e of d.added) lines.push(`+ ${renderElement(e)}`);
   for (const e of d.changed) lines.push(`~ ${renderElement(e)}`);
   if (d.removed.length) lines.push(`- [${d.removed.join("] [")}]`);

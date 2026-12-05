@@ -36,6 +36,8 @@ export interface Observation {
   elements: ElementInfo[];
   /** Visible non-interactive text, one line per block (table rows are joined with " | "). */
   text: string[];
+  /** Scroll position summary, e.g. "scrolled 0px of 4200px, 3.4 screens more below". */
+  view?: string;
 }
 
 export type Action =
@@ -43,6 +45,8 @@ export type Action =
   | { kind: "type"; id: string; text: string; submit?: boolean }
   | { kind: "select"; id: string; option: string }
   | { kind: "navigate"; url: string }
+  | { kind: "scroll"; direction: "up" | "down" }
+  | { kind: "key"; key: string }
   | { kind: "done"; result: string }
   | { kind: "fail"; reason: string };
 

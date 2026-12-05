@@ -68,6 +68,8 @@ export interface RunReport {
   };
   deopt?: { at: number; reason: string };
   skill?: { key: string; version: number; steps: number };
+  /** Human-readable action history. */
+  history: string[];
 }
 
 export interface RuntimeOptions {
@@ -78,11 +80,16 @@ export interface RuntimeOptions {
   compile?: boolean;
   pricing?: Pricing;
   log?: (line: string) => void;
+  /** Called after every executed browser action (e.g. to capture a screenshot for a judge). */
+  onStep?: (action: Action, ok: boolean) => Promise<void>;
+  /** Stop interpreting after this much wall time. */
+  deadlineMs?: number;
 }
 
 const SCREENSHOT_TOKENS = Math.ceil((1280 * 800) / 750);
 
 class Meter {
+  history: string[] = [];
   usage = emptyUsage();
   actions = 0;
   turns = 0;
@@ -191,6 +198,8 @@ export class Runtime {
       const a = step.action;
       if (a.kind === "navigate") {
         action = { kind: "navigate", url: instantiate(a.url, p) };
+      } else if (a.kind === "scroll" || a.kind === "key") {
+        action = a;
       } else {
         const sig = instantiateSignature(a.target, p);
         const el = resolve(sig, obs);
@@ -205,6 +214,8 @@ export class Runtime {
       const res = await this.sub.act(action);
       m.actions++;
       m.settleMs += res.settleMs;
+      m.history.push(describe(action) + (res.ok ? "" : ` -> error: ${res.error}`));
+      await this.opts.onStep?.(action, res.ok);
       if (!res.ok) return { ok: false, at: i, reason: res.error ?? "action failed" };
       obs = await this.sub.observe();
       const landed = instantiate(step.post.page, p);
@@ -230,7 +241,11 @@ export class Runtime {
     const steps: Step[] = [];
     const maxTurns = this.opts.maxTurns ?? 25;
 
+    const t0 = performance.now();
     for (let turn = 0; turn < maxTurns; turn++) {
+      if (this.opts.deadlineMs && performance.now() - t0 > this.opts.deadlineMs) {
+        return { terminal: { kind: "fail", reason: `deadline (${this.opts.deadlineMs}ms) reached` }, steps, finalObs: obs };
+      }
       const d = await policy.decide();
       m.usage = addUsage(m.usage, d.usage);
       m.turns++;
@@ -253,6 +268,8 @@ export class Runtime {
         let compiled: CompiledAction;
         if (a.kind === "navigate") {
           compiled = { kind: "navigate", url: lift(a.url, p) };
+        } else if (a.kind === "scroll" || a.kind === "key") {
+          compiled = a;
         } else {
           const el = obs.elements.find((e) => e.id === a.id);
           if (!el) {
@@ -271,6 +288,8 @@ export class Runtime {
         const res = await this.sub.act(a);
         m.actions++;
         m.settleMs += res.settleMs;
+        m.history.push(describe(a) + (res.ok ? "" : ` -> error: ${res.error}`));
+        await this.opts.onStep?.(a, res.ok);
         if (!res.ok) {
           results.push(`error: ${res.error}`);
           skip = "skipped: an earlier action in this batch failed";
@@ -317,6 +336,7 @@ export class Runtime {
       perception: { sentTokensEst: m.sent, fullTokensEst: m.full, screenshotTokensEst: m.shots },
       deopt,
       skill: skill && { key: skill.key, version: skill.version, steps: skill.steps.length },
+      history: m.history,
     };
   }
 }
@@ -331,6 +351,10 @@ function describe(a: Action): string {
       return `select[${a.id}]=${JSON.stringify(a.option)}`;
     case "navigate":
       return `goto ${a.url}`;
+    case "scroll":
+      return `scroll ${a.direction}`;
+    case "key":
+      return `key ${a.key}`;
     case "done":
       return `done(${JSON.stringify(a.result)})`;
     case "fail":

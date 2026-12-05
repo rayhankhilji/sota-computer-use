@@ -13,11 +13,13 @@ import { SETTLE_PROBE_SCRIPT, quietStateInPage, snapshotInPage } from "./inpage.
 export interface SettleOptions {
   /** How long the DOM must be quiet with no requests in flight. */
   quietMs: number;
-  /** Give up waiting after this long (the page may animate forever). */
+  /** Once the network is idle, stop waiting for DOM quiet after this long (carousels, ads). */
+  maxDomWaitMs: number;
+  /** Give up waiting after this long. */
   timeoutMs: number;
 }
 
-export const DEFAULT_SETTLE: SettleOptions = { quietMs: 120, timeoutMs: 8000 };
+export const DEFAULT_SETTLE: SettleOptions = { quietMs: 120, maxDomWaitMs: 1500, timeoutMs: 8000 };
 
 export interface NetworkRecord {
   method: string;
@@ -31,13 +33,19 @@ export interface BrowserOptions {
   headless?: boolean;
   viewport?: { width: number; height: number };
   settle?: Partial<SettleOptions>;
+  userAgent?: string;
 }
+
+/** Request types that mean "the page is still loading something that matters". */
+const BUSY_TYPES = new Set(["document", "xhr", "fetch", "script", "stylesheet"]);
+/** A request older than this is treated as long-lived (streaming, long-poll) and ignored. */
+const LONG_LIVED_MS = 3000;
 
 export class BrowserSubstrate {
   private browser!: Browser;
   private context!: BrowserContext;
   page!: Page;
-  private inflight = new Set<object>();
+  private inflight = new Map<object, number>();
   private lastNetworkActivity = 0;
   readonly settleOptions: SettleOptions;
   /** XHR/fetch traffic, kept for network-layer compilation. */
@@ -51,27 +59,37 @@ export class BrowserSubstrate {
     this.browser = await chromium.launch({ headless: this.opts.headless ?? true });
     this.context = await this.browser.newContext({
       viewport: this.opts.viewport ?? { width: 1280, height: 800 },
+      userAgent: this.opts.userAgent,
+      locale: "en-US",
     });
     await this.context.addInitScript(SETTLE_PROBE_SCRIPT);
-    this.page = await this.context.newPage();
-    this.page.on("request", (r) => {
-      this.inflight.add(r);
-      this.lastNetworkActivity = performance.now();
+    // If something still opens a new tab, follow it: the agent always acts on the newest page.
+    this.context.on("page", (p) => this.attach(p));
+    this.attach(await this.context.newPage());
+  }
+
+  private attach(page: Page) {
+    this.page = page;
+    page.on("request", (r) => {
       const t = r.resourceType();
+      if (BUSY_TYPES.has(t)) {
+        this.inflight.set(r, performance.now());
+        this.lastNetworkActivity = performance.now();
+      }
       if (t === "xhr" || t === "fetch") {
         this.network.push({ method: r.method(), url: r.url(), resourceType: t, postData: r.postData() ?? undefined });
       }
     });
     const done = (r: object) => {
-      this.inflight.delete(r);
-      this.lastNetworkActivity = performance.now();
+      if (this.inflight.delete(r)) this.lastNetworkActivity = performance.now();
     };
-    this.page.on("requestfinished", done);
-    this.page.on("requestfailed", done);
-    this.page.on("response", (res) => {
+    page.on("requestfinished", done);
+    page.on("requestfailed", done);
+    page.on("response", (res) => {
       const rec = [...this.network].reverse().find((n) => n.url === res.url() && n.status === undefined);
       if (rec) rec.status = res.status();
     });
+    page.on("dialog", (d) => void d.dismiss().catch(() => {}));
   }
 
   async close(): Promise<void> {
@@ -79,27 +97,40 @@ export class BrowserSubstrate {
   }
 
   async goto(url: string): Promise<number> {
-    await this.page.goto(url, { waitUntil: "domcontentloaded" });
+    try {
+      await this.page.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
+    } catch (e) {
+      // A slow page is still a page: carry on with whatever loaded.
+      if (!(e instanceof Error && /Timeout/i.test(e.message))) throw e;
+    }
     return this.settle();
+  }
+
+  private networkBusy(now: number): boolean {
+    for (const t of this.inflight.values()) if (now - t < LONG_LIVED_MS) return true;
+    return false;
   }
 
   /**
    * Event-driven waiting: return as soon as, since the action began, the DOM
    * has been quiet for `quietMs`, no short timers are pending, and the network
-   * has been idle for as long. Replaces `sleep(2000)`. Returns the ms waited.
+   * has been idle for as long. Replaces `sleep(2000)`. Pages that animate
+   * forever are accepted once the network is idle and `maxDomWaitMs` passed.
+   * Returns the milliseconds waited.
    */
   async settle(o: Partial<SettleOptions> = {}): Promise<number> {
-    const { quietMs, timeoutMs } = { ...this.settleOptions, ...o };
+    const { quietMs, timeoutMs, maxDomWaitMs } = { ...this.settleOptions, ...o };
     const t0 = performance.now();
     while (performance.now() - t0 < timeoutMs) {
-      const nodeNow = performance.now();
-      const netQuiet = nodeNow - Math.max(this.lastNetworkActivity, t0);
-      if (this.inflight.size === 0 && netQuiet >= quietMs) {
+      const now = performance.now();
+      const netQuiet = now - Math.max(this.lastNetworkActivity, t0);
+      if (!this.networkBusy(now) && netQuiet >= quietMs) {
         try {
           const q = await this.page.evaluate(quietStateInPage);
-          const sinceAction = performance.now() - t0;
-          const domQuiet = Math.min(q.now - q.lastMutation, sinceAction);
+          const since = performance.now() - t0;
+          const domQuiet = Math.min(q.now - q.lastMutation, since);
           if (!q.loading && q.pendingTimers === 0 && domQuiet >= quietMs) break;
+          if (!q.loading && since >= maxDomWaitMs) break;
         } catch {
           // Navigation destroyed the execution context; keep waiting.
         }
@@ -120,30 +151,60 @@ export class BrowserSubstrate {
     }
   }
 
+  /** A viewport screenshot (JPEG), for judges and logs. Never sent to the policy. */
+  async screenshot(quality = 60): Promise<Buffer> {
+    return this.page.screenshot({ type: "jpeg", quality, timeout: 10000 });
+  }
+
   async act(action: Action): Promise<ActResult> {
-    const t = this.settleOptions;
+    const loc = (id: string) => this.page.locator(`[data-scu="${id}"]`).first();
     try {
       switch (action.kind) {
-        case "click":
-          await this.page.locator(`[data-scu="${action.id}"]`).click({ timeout: 3000 });
+        case "click": {
+          const l = loc(action.id);
+          try {
+            await l.click({ timeout: 3000 });
+          } catch (e) {
+            // Covered by an overlay or animating: fall back to a DOM click.
+            if (!(await l.count())) throw e;
+            await l.evaluate((el) => (el as HTMLElement).click());
+          }
           break;
+        }
         case "type": {
-          const loc = this.page.locator(`[data-scu="${action.id}"]`);
-          await loc.fill(action.text, { timeout: 3000 });
-          if (action.submit) await loc.press("Enter");
+          const l = loc(action.id);
+          try {
+            await l.fill(action.text, { timeout: 3000 });
+          } catch {
+            // Custom widgets that reject fill(): focus and type like a person.
+            await l.click({ timeout: 3000 }).catch(() => l.focus());
+            await this.page.keyboard.press("ControlOrMeta+a");
+            await this.page.keyboard.type(action.text, { delay: 10 });
+          }
+          if (action.submit) await this.page.keyboard.press("Enter");
           break;
         }
         case "select": {
-          const loc = this.page.locator(`[data-scu="${action.id}"]`);
+          const l = loc(action.id);
           try {
-            await loc.selectOption({ label: action.option }, { timeout: 3000 });
+            await l.selectOption({ label: action.option }, { timeout: 3000 });
           } catch {
-            await loc.selectOption(action.option, { timeout: 3000 });
+            await l.selectOption(action.option, { timeout: 3000 });
           }
           break;
         }
         case "navigate":
-          await this.page.goto(action.url, { waitUntil: "domcontentloaded" });
+          if (action.url === "back") await this.page.goBack({ waitUntil: "domcontentloaded", timeout: 30000 });
+          else await this.page.goto(action.url, { waitUntil: "domcontentloaded", timeout: 45000 });
+          break;
+        case "scroll": {
+          const vh = this.page.viewportSize()?.height ?? 800;
+          await this.page.mouse.move(640, vh / 2);
+          await this.page.mouse.wheel(0, (action.direction === "down" ? 1 : -1) * vh * 0.8);
+          break;
+        }
+        case "key":
+          await this.page.keyboard.press(normalizeKey(action.key));
           break;
         case "done":
         case "fail":
@@ -152,9 +213,18 @@ export class BrowserSubstrate {
     } catch (e) {
       return { ok: false, error: firstLine(e), settleMs: 0 };
     }
-    const settleMs = await this.settle(t);
+    const settleMs = await this.settle();
     return { ok: true, settleMs };
   }
+}
+
+const KEY_ALIASES: Record<string, string> = { return: "Enter", enter: "Enter", esc: "Escape", escape: "Escape", tab: "Tab", space: " ", backspace: "Backspace", up: "ArrowUp", down: "ArrowDown", left: "ArrowLeft", right: "ArrowRight", pagedown: "PageDown", pageup: "PageUp" };
+
+export function normalizeKey(k: string): string {
+  return k
+    .split("+")
+    .map((p) => KEY_ALIASES[p.trim().toLowerCase()] ?? (p.trim().toLowerCase() === "ctrl" ? "Control" : p.trim()))
+    .join("+");
 }
 
 function firstLine(e: unknown): string {

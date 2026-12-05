@@ -25,7 +25,7 @@ export interface ClaudeOptions {
 const SYSTEM = `You operate a web browser to complete the user's goal.
 
 You never see pixels. Each observation is a semantic snapshot:
-  PAGE <url> / TITLE <title>
+  PAGE <url> / TITLE <title> / VIEW <scroll position>
   ELEMENTS: one line per interactive element: [id] role "accessible name" value=... options=[...]
   TEXT: visible non-interactive text, table rows joined with " | ".
 After your first observation you usually receive only a DELTA against the last one you saw:
@@ -34,7 +34,9 @@ After your first observation you usually receive only a DELTA against the last o
 
 Act only through the tools, addressing elements by their [id].
 - Batch: when you can already see every element you need (for example all fields of a form), call several tools in one turn, in order. Actions run sequentially; if one fails or the page navigates, the rest are skipped and you get a new observation.
-- Do not invent ids. If what you need is not visible, act to reveal it.
+- Do not invent ids. The snapshot covers roughly one screen above to two screens below the viewport; scroll to see more of a long page.
+- If what you need is not visible, act to reveal it (scroll, search, open a menu, dismiss a cookie banner). navigate to "back" goes back in history.
+- Prefer the site's own search and filters over browsing. Verify facts on the page before answering; don't answer from memory.
 - When the goal is achieved, call done with the answer the user asked for (or a one-line confirmation). If it is impossible, call fail.
 - Be brief. Do not narrate.`;
 
@@ -48,6 +50,8 @@ const Schemas = {
   }),
   select_option: z.object({ id: idField, option: z.string().describe("Visible option label") }),
   navigate: z.object({ url: z.string() }),
+  scroll: z.object({ direction: z.enum(["up", "down"]) }),
+  press_key: z.object({ key: z.string() }),
   done: z.object({ result: z.string().describe("The answer or a one-line confirmation") }),
   fail: z.object({ reason: z.string() }),
 };
@@ -72,7 +76,9 @@ const TOOLS: Anthropic.Beta.BetaTool[] = (
       { id: { type: "string" }, option: { type: "string" } },
       ["id", "option"],
     ],
-    ["navigate", "Go to a URL.", { url: { type: "string" } }, ["url"]],
+    ["navigate", 'Go to a URL, or "back" to go back in history.', { url: { type: "string" } }, ["url"]],
+    ["scroll", "Scroll the page by most of a screen.", { direction: { type: "string", enum: ["up", "down"] } }, ["direction"]],
+    ["press_key", 'Press a key or chord on the focused element, e.g. "Enter", "Escape", "ArrowDown".', { key: { type: "string" } }, ["key"]],
     ["done", "Finish: the goal is achieved.", { result: { type: "string" } }, ["result"]],
     ["fail", "Give up: the goal cannot be achieved.", { reason: { type: "string" } }, ["reason"]],
   ] as const
@@ -97,6 +103,10 @@ function toAction(name: ToolName, input: unknown): Action {
     }
     case "navigate":
       return { kind: "navigate", url: Schemas.navigate.parse(input).url };
+    case "scroll":
+      return { kind: "scroll", direction: Schemas.scroll.parse(input).direction };
+    case "press_key":
+      return { kind: "key", key: Schemas.press_key.parse(input).key };
     case "done":
       return { kind: "done", result: Schemas.done.parse(input).result };
     case "fail":

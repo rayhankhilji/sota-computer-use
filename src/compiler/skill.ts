@@ -27,7 +27,9 @@ export type CompiledAction =
   | { kind: "click"; target: Signature }
   | { kind: "type"; target: Signature; text: string; submit?: boolean }
   | { kind: "select"; target: Signature; option: string }
-  | { kind: "navigate"; url: string };
+  | { kind: "navigate"; url: string }
+  | { kind: "scroll"; direction: "up" | "down" }
+  | { kind: "key"; key: string };
 
 export interface Step {
   action: CompiledAction;
