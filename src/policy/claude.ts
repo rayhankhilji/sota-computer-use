@@ -34,7 +34,8 @@ After your first observation you usually receive only a DELTA against the last o
 
 Act only through the tools, addressing elements by their [id].
 - Batch: when you can already see every element you need (for example all fields of a form), call several tools in one turn, in order. Actions run sequentially; if one fails or the page navigates, the rest are skipped and you get a new observation.
-- Do not invent ids. The snapshot covers roughly one screen above to two screens below the viewport; scroll to see more of a long page.
+- Do not invent ids. The snapshot covers roughly one screen above to two screens below the viewport; scroll to reach elements further away.
+- To read content (articles, recipes, specs, lists, prices, tables), call read_page instead of scrolling: it returns the whole page's text in one step, or with a query only the matching parts. It changes nothing, so batch it after actions on the same page.
 - If what you need is not visible, act to reveal it (scroll, search, open a menu, dismiss a cookie banner). navigate to "back" goes back in history.
 - Prefer the site's own search and filters over browsing. Verify facts on the page before answering; don't answer from memory.
 - When the goal is achieved, call done with the answer the user asked for (or a one-line confirmation). If it is impossible, call fail.
@@ -51,6 +52,7 @@ const Schemas = {
   select_option: z.object({ id: idField, option: z.string().describe("Visible option label") }),
   navigate: z.object({ url: z.string() }),
   scroll: z.object({ direction: z.enum(["up", "down"]) }),
+  read_page: z.object({ query: z.string().describe("Words to look for, or empty for the whole page") }),
   press_key: z.object({ key: z.string() }),
   done: z.object({ result: z.string().describe("The answer or a one-line confirmation") }),
   fail: z.object({ reason: z.string() }),
@@ -78,6 +80,12 @@ const TOOLS: Anthropic.Beta.BetaTool[] = (
     ],
     ["navigate", 'Go to a URL, or "back" to go back in history.', { url: { type: "string" } }, ["url"]],
     ["scroll", "Scroll the page by most of a screen.", { direction: { type: "string", enum: ["up", "down"] } }, ["direction"]],
+    [
+      "read_page",
+      "Read the current page's text: all of it (query empty), or only the parts matching the query words, with context. Use it to read content instead of scrolling.",
+      { query: { type: "string", description: "Words to look for; empty string for the whole page" } },
+      ["query"],
+    ],
     ["press_key", 'Press a key or chord on the focused element, e.g. "Enter", "Escape", "ArrowDown".', { key: { type: "string" } }, ["key"]],
     ["done", "Finish: the goal is achieved.", { result: { type: "string" } }, ["result"]],
     ["fail", "Give up: the goal cannot be achieved.", { reason: { type: "string" } }, ["reason"]],
@@ -105,6 +113,8 @@ function toAction(name: ToolName, input: unknown): Action {
       return { kind: "navigate", url: Schemas.navigate.parse(input).url };
     case "scroll":
       return { kind: "scroll", direction: Schemas.scroll.parse(input).direction };
+    case "read_page":
+      return { kind: "read", query: Schemas.read_page.parse(input).query || undefined };
     case "press_key":
       return { kind: "key", key: Schemas.press_key.parse(input).key };
     case "done":
@@ -179,7 +189,7 @@ export class ClaudePolicy extends ClaudeBase implements Policy {
       type: "tool_result",
       tool_use_id: b.id,
       content: results[i] ?? "skipped",
-      is_error: (results[i] ?? "skipped") !== "ok",
+      is_error: /^(error|skipped)\b/.test(results[i] ?? "skipped"),
     }));
     content.push({ type: "text", text: observation });
     this.messages.push({ role: "user", content });
@@ -196,7 +206,15 @@ export class ClaudePolicy extends ClaudeBase implements Policy {
       return { actions: [{ kind: "fail", reason: "model declined the request" }], usage };
     }
     if (res.stop_reason === "max_tokens") {
-      throw new Error("model output truncated at max_tokens; raise maxTokens");
+      // A runaway turn: drop it (it is never sent back, so thinking stays valid) and ask once for brevity.
+      this.messages.pop();
+      if (this.nudges++ >= 2) return { actions: [{ kind: "fail", reason: "model output kept exceeding max_tokens" }], usage };
+      const last = this.messages[this.messages.length - 1]!;
+      const note = { type: "text" as const, text: "(Your previous reply was cut off at the output limit. Keep this turn short: act with tools, and put long answers only in done.)" };
+      const prior = (typeof last.content === "string" ? [{ type: "text" as const, text: last.content }] : (last.content ?? [])) as Anthropic.Beta.BetaContentBlockParam[];
+      last.content = [...prior, note];
+      const again = await this.decide();
+      return { ...again, usage: sum(usage, again.usage) };
     }
     const calls = res.content.filter((b): b is Anthropic.Beta.BetaToolUseBlock => b.type === "tool_use");
     if (calls.length === 0) {

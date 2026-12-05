@@ -8,7 +8,7 @@
  */
 import { chromium, type Browser, type BrowserContext, type Page } from "playwright";
 import type { ActResult, Action, Observation } from "../types.js";
-import { SETTLE_PROBE_SCRIPT, quietStateInPage, snapshotInPage } from "./inpage.js";
+import { SETTLE_PROBE_SCRIPT, quietStateInPage, snapshotInPage, readPageInPage } from "./inpage.js";
 
 export interface SettleOptions {
   /** How long the DOM must be quiet with no requests in flight. */
@@ -151,6 +151,11 @@ export class BrowserSubstrate {
     }
   }
 
+  /** The page's full text, or the parts matching `query`. */
+  async read(query?: string): Promise<string> {
+    return this.page.evaluate(readPageInPage, query?.trim() || null);
+  }
+
   /** A viewport screenshot (JPEG), for judges and logs. Never sent to the policy. */
   async screenshot(quality = 60): Promise<Buffer> {
     return this.page.screenshot({ type: "jpeg", quality, timeout: 10000 });
@@ -206,6 +211,8 @@ export class BrowserSubstrate {
         case "key":
           await this.page.keyboard.press(normalizeKey(action.key));
           break;
+        case "read":
+          return { ok: true, settleMs: 0, output: await this.read(action.query) };
         case "done":
         case "fail":
           return { ok: true, settleMs: 0 };

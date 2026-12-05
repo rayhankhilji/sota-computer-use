@@ -46,6 +46,8 @@ export type Action =
   | { kind: "select"; id: string; option: string }
   | { kind: "navigate"; url: string }
   | { kind: "scroll"; direction: "up" | "down" }
+  /** Read the page's full text (or only the parts matching a query). Changes nothing on the page. */
+  | { kind: "read"; query?: string }
   | { kind: "key"; key: string }
   | { kind: "done"; result: string }
   | { kind: "fail"; reason: string };
@@ -61,6 +63,8 @@ export interface ActResult {
   error?: string;
   /** Milliseconds spent waiting for the page to settle after the action. */
   settleMs: number;
+  /** Text returned by actions that read rather than change the page. */
+  output?: string;
 }
 
 /** A task is a template plus parameters, so a compiled habit can be reused with new values. */

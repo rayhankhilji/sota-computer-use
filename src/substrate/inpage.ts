@@ -18,7 +18,8 @@ export const SETTLE_PROBE_SCRIPT = `
 globalThis.__name = globalThis.__name || ((f) => f);
 (() => {
   if (window.__scu) return;
-  const state = { lastMutation: performance.now(), counter: 0, pending: new Set() };
+  // Pristine DOM methods, saved before page scripts can patch them.
+  const state = { lastMutation: performance.now(), counter: 0, pending: new Set(), rect: Element.prototype.getBoundingClientRect };
   window.__scu = state;
   const MAX_DELAY = 500, MAX_CHAIN = 3;
   let depth = 0;
@@ -89,11 +90,25 @@ export function snapshotInPage(): Observation {
     '[role="button"], [role="link"], [role="checkbox"], [role="radio"], [role="tab"], [role="menuitem"],' +
     '[role="option"], [role="combobox"], [role="textbox"], [role="switch"], [onclick]';
 
+  // Pages sometimes patch DOM methods; use the native ones and treat any failure as "not there".
+  const nativeRect: (this: Element) => DOMRect = (w.__scu as { rect?: (this: Element) => DOMRect }).rect ?? Element.prototype.getBoundingClientRect;
+  const NO_RECT = { top: 1e9, bottom: 1e9, left: 0, right: 0, width: 0, height: 0 };
+  const rect = (el: Element) => {
+    try {
+      return nativeRect.call(el) ?? NO_RECT;
+    } catch {
+      return NO_RECT;
+    }
+  };
   const visible = (el: Element): boolean => {
-    const r = el.getBoundingClientRect();
-    if (r.width === 0 && r.height === 0) return false;
-    const cs = getComputedStyle(el);
-    return cs.visibility !== "hidden" && cs.display !== "none" && Number(cs.opacity) !== 0;
+    try {
+      const r = rect(el);
+      if (r.width === 0 && r.height === 0) return false;
+      const cs = getComputedStyle(el);
+      return cs.visibility !== "hidden" && cs.display !== "none" && Number(cs.opacity) !== 0;
+    } catch {
+      return false;
+    }
   };
   const clean = (s: string | null | undefined, max = 80): string =>
     (s ?? "").replace(/\s+/g, " ").trim().slice(0, max);
@@ -155,7 +170,7 @@ export function snapshotInPage(): Observation {
   // the agent scrolls to see more. Keeps observations bounded on huge pages.
   const vh = window.innerHeight || 800;
   const near = (el: Element): boolean => {
-    const r = el.getBoundingClientRect();
+    const r = rect(el);
     return r.bottom > -vh && r.top < vh * 3;
   };
   const MAX_ELEMENTS = 250;
@@ -213,11 +228,28 @@ export function snapshotInPage(): Observation {
   };
   const SKIP = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE", "OPTION", "SELECT", "TEXTAREA"]);
   let chars = 0;
-  const MAX_TEXT_CHARS = 9000;
+  const MAX_TEXT_CHARS = 12000;
   const walk = (el: Element): void => {
     if (chars > MAX_TEXT_CHARS || SKIP.has(el.tagName) || !visible(el)) return;
-    const r = el.getBoundingClientRect();
+    const r = rect(el);
     if (r.bottom < -vh || r.top > vh * 3) return;
+    if (el.tagName.toLowerCase() === "svg") {
+      // Icons carry meaning (ratings, checks, badges) that a text snapshot would otherwise lose.
+      const ref = (el.querySelector("use")?.getAttribute("href") ?? el.querySelector("use")?.getAttribute("xlink:href") ?? "") + " " + (el.getAttribute("class") ?? "");
+      const label = el.getAttribute("aria-label") ?? el.querySelector("title")?.textContent ?? "";
+      const glyph = /star[-_]?(half)/i.test(ref) ? "½" : /star[-_]?(empty|outline|o\b)/i.test(ref) ? "☆" : /star/i.test(ref) ? "★" : "";
+      if (glyph) {
+        const last = text[text.length - 1] ?? "";
+        if (/^[★½☆]+$/.test(last)) text[text.length - 1] = last + glyph;
+        else text.push(glyph);
+        chars += 1;
+      } else if (label.trim() && !insideInteractive(el)) {
+        const t = `(${clean(label, 60)})`;
+        text.push(t);
+        chars += t.length;
+      }
+      return;
+    }
     if (el.tagName === "TR") {
       const cells = Array.from(el.children).map((c) => clean((c as HTMLElement).innerText, 60));
       const row = cells.filter(Boolean).join(" | ");
@@ -230,7 +262,7 @@ export function snapshotInPage(): Observation {
     if (!insideInteractive(el)) {
       let own = "";
       for (const n of Array.from(el.childNodes)) if (n.nodeType === Node.TEXT_NODE) own += n.textContent;
-      const t = clean(own, 300);
+      const t = clean(own, 4000);
       if (t.length > 1) {
         text.push(t);
         chars += t.length;
@@ -244,4 +276,40 @@ export function snapshotInPage(): Observation {
   const below = Math.max(0, sh - (window.scrollY + vh));
   const view = `scrolled ${Math.round(window.scrollY)}px of ${sh}px` + (below > 50 ? `, ${Math.round(below / vh * 10) / 10} screens more below` : ", at bottom");
   return { url: location.href, title: document.title, elements, text: text.slice(0, 250), view };
+}
+
+/**
+ * The whole page's readable text (layout-aware innerText), or with a query only
+ * the lines that match it plus a little context. Runs in the page.
+ */
+export function readPageInPage(query: string | null): string {
+  const MAX = query ? 8000 : 30000;
+  const lines = (document.body?.innerText ?? "")
+    .split("\n")
+    .map((l) => l.replace(/[ \t]+/g, " ").trim())
+    .filter((l, i, a) => l && l !== a[i - 1]);
+  let out: string[];
+  if (query) {
+    const terms = query.toLowerCase().split(/[^a-z0-9]+/).filter((t) => t.length > 2);
+    const score = (l: string) => terms.reduce((s, t) => s + (l.toLowerCase().includes(t) ? 1 : 0), 0);
+    const keep = new Set<number>();
+    lines
+      .map((l, i) => ({ i, s: score(l) }))
+      .filter((x) => x.s > 0)
+      .sort((a, b) => b.s - a.s || a.i - b.i)
+      .slice(0, 40)
+      .forEach(({ i }) => {
+        for (let j = Math.max(0, i - 3); j <= Math.min(lines.length - 1, i + 8); j++) keep.add(j);
+      });
+    const idx = [...keep].sort((a, b) => a - b);
+    out = [];
+    idx.forEach((j, k) => {
+      if (k > 0 && j !== idx[k - 1]! + 1) out.push("...");
+      out.push(lines[j]!);
+    });
+    if (!out.length) return `No text on this page matches "${query}". (${lines.length} lines on the page; call read_page without a query to read all of it.)`;
+  } else out = lines;
+  let text = out.join("\n");
+  if (text.length > MAX) text = text.slice(0, MAX) + `\n[... truncated, ${text.length - MAX} more characters; call read_page with a query to find a specific part]`;
+  return text;
 }

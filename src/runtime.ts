@@ -264,6 +264,13 @@ export class Runtime {
           results.push("ok");
           continue;
         }
+        if (a.kind === "read") {
+          // Perception on demand: returns text, changes nothing, never compiled into a habit.
+          const res = await this.sub.act(a);
+          m.history.push(describe(a));
+          results.push(res.ok ? (res.output ?? "") : `error: ${res.error}`);
+          continue;
+        }
         const prePage = pageKey(obs.url);
         let compiled: CompiledAction;
         if (a.kind === "navigate") {
@@ -353,6 +360,8 @@ function describe(a: Action): string {
       return `goto ${a.url}`;
     case "scroll":
       return `scroll ${a.direction}`;
+    case "read":
+      return a.query ? `read(${JSON.stringify(a.query)})` : "read";
     case "key":
       return `key ${a.key}`;
     case "done":
