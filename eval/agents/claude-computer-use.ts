@@ -57,7 +57,7 @@ export class ClaudeComputerUseAgent implements EvalAgent {
     await env.start();
     const client = new Anthropic();
     const browser = await chromium.connectOverCDP(env.cdpUrl);
-    const context = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2, userAgent: USER_AGENT, locale: "en-US" });
+    const context = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2, userAgent: USER_AGENT, locale: "en-US", ...ctx.contextOptions });
     env.track(context);
     let page: Page = await context.newPage();
     context.on("page", (p) => (page = p));
@@ -236,10 +236,13 @@ export class ClaudeComputerUseAgent implements EvalAgent {
         messages.push({ role: "user", content: results });
       }
       if (answer === null && !error) error = `turn limit (${ctx.maxTurns}) reached`;
+      // A recorded HAR is written when its context closes, which must happen before the browser goes away.
+      if (ctx.contextOptions?.recordHar) await context.close().catch(() => {});
       await env.stop(); // final frame for the judge
     } catch (e) {
       error = e instanceof Error ? e.message.split("\n")[0] : String(e);
     } finally {
+      await context.close().catch(() => {}); // writes a recorded HAR
       await env.stop();
       await browser.close().catch(() => {});
     }

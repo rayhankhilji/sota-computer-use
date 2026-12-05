@@ -6,7 +6,7 @@
  * This substrate works at the DOM layer and records the network layer, so a
  * later compiler pass can lift GUI traces into direct API calls.
  */
-import { chromium, type Browser, type BrowserContext, type Page } from "playwright";
+import { chromium, type Browser, type BrowserContext, type BrowserContextOptions, type Page } from "playwright";
 import type { ActResult, Action, Observation } from "../types.js";
 import { SETTLE_PROBE_SCRIPT, quietStateInPage, snapshotInPage, readPageInPage } from "./inpage.js";
 
@@ -36,6 +36,8 @@ export interface BrowserOptions {
   userAgent?: string;
   /** Attach to an already running Chromium (DevTools endpoint) instead of launching one. */
   cdpUrl?: string;
+  /** Extra context options (auth headers, HAR recording, ...). */
+  contextOptions?: BrowserContextOptions;
 }
 
 /** Request types that mean "the page is still loading something that matters". */
@@ -65,6 +67,7 @@ export class BrowserSubstrate {
       viewport: this.opts.viewport ?? { width: 1280, height: 800 },
       userAgent: this.opts.userAgent,
       locale: "en-US",
+      ...this.opts.contextOptions,
     });
     await this.context.addInitScript(SETTLE_PROBE_SCRIPT);
     // If something still opens a new tab, follow it: the agent always acts on the newest page.
@@ -97,6 +100,8 @@ export class BrowserSubstrate {
   }
 
   async close(): Promise<void> {
+    // Close the context first: that is when a recorded HAR is written.
+    await this.context?.close().catch(() => {});
     await this.browser?.close();
   }
 

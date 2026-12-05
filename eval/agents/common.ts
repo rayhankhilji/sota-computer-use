@@ -1,6 +1,7 @@
 /** Shared shapes for benchmark agents: every agent writes the same trajectory format. */
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import type { BrowserContextOptions } from "playwright";
 import type { Usage } from "../../src/types.js";
 
 export interface EvalTask {
@@ -18,6 +19,8 @@ export interface EvalContext {
   maxTurns: number;
   model: string;
   effort: "low" | "medium" | "high" | "xhigh" | "max";
+  /** Extra browser context options (auth headers, HAR recording), for agents that create their own context. */
+  contextOptions?: BrowserContextOptions;
 }
 
 export interface AgentResult {
