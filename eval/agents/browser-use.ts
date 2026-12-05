@@ -26,6 +26,8 @@ export class BrowserUseAgent implements EvalAgent {
     let out: Record<string, unknown> = {};
     try {
       await env.start();
+      // Same protocol as the other agents: the task's website is already open when the agent starts.
+      await env.open(task.startUrl);
       const spec = join(ctx.outDir, "spec.json");
       const outFile = join(ctx.outDir, "browser_use_out.json");
       await writeFile(

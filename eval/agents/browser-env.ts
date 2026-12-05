@@ -67,6 +67,14 @@ export class BrowserEnv {
     this.timer = setInterval(() => void this.snap(), 2000);
   }
 
+  /** Open a URL in the browser's default tab (WebVoyager starts every agent on the task's website). */
+  async open(url: string): Promise<void> {
+    const ctx = this.watcher!.contexts()[0]!;
+    const page = ctx.pages()[0] ?? (await ctx.newPage());
+    this.active = page;
+    await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 }).catch(() => {});
+  }
+
   /** Record pages of this context. Pass contexts an agent creates on its own connection. */
   track(ctx: BrowserContext): void {
     const watch = (p: Page) => {

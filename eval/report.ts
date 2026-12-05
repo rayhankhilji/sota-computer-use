@@ -171,7 +171,10 @@ async function main() {
       `Judge: WebVoyager's official auto-eval prompt (last 3 screenshots + final answer) with \`${config["judge-model"]}\` instead of GPT-4V; identical for every agent.`,
     "",
   );
-  L.push(`Tasks: ${common.length} (seeded per-site sample, seed ${config.seed}), from ${config.datasetStats.eligible} eligible of ${config.datasetStats.total}.`, "");
+  L.push(
+    `Tasks: ${common.length} (${config.tasks ? "explicit task list" : `seeded per-site sample, seed ${config.seed}`}), from ${config.datasetStats.eligible} eligible of ${config.datasetStats.total}.`,
+    "",
+  );
   L.push("| Agent | Success | 95% CI | Mean $/task | $/success | Median time | Mean time | Model calls | Actions | Input tok/task | Output tok/task |");
   L.push("|---|---|---|---|---|---|---|---|---|---|---|");
   for (const s of summary)
