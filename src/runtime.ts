@@ -269,6 +269,7 @@ export class Runtime {
           const res = await this.sub.act(a);
           m.history.push(describe(a));
           results.push(res.ok ? (res.output ?? "") : `error: ${res.error}`);
+          obs = await this.sub.observe(); // a query read scrolls the match into view
           continue;
         }
         const prePage = pageKey(obs.url);

@@ -145,6 +145,11 @@ export class BrowserSubstrate {
   }
 
   async observe(): Promise<Observation> {
+    // A challenge interstitial ("Just a moment...") often clears on its own: wait for it the way a person would.
+    const INTERSTITIAL = /^(just a moment|attention required|please wait|checking your browser|one moment)/i;
+    for (let waited = 0; waited < 30000 && INTERSTITIAL.test(await this.page.title().catch(() => "")); waited += 1000) {
+      await this.page.waitForTimeout(1000);
+    }
     for (let attempt = 0; ; attempt++) {
       try {
         return await this.page.evaluate(snapshotInPage);

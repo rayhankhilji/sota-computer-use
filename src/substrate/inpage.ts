@@ -301,6 +301,22 @@ export function readPageInPage(query: string | null): string {
       .forEach(({ i }) => {
         for (let j = Math.max(0, i - 3); j <= Math.min(lines.length - 1, i + 8); j++) keep.add(j);
       });
+    // Bring the best match on screen, so what the agent read is also what a person reviewing the run sees.
+    const best = lines
+      .map((l, i) => ({ i, s: score(l) }))
+      .filter((x) => x.s > 0)
+      .sort((a, b) => b.s - a.s || a.i - b.i)[0];
+    if (best) {
+      const needle = lines[best.i]!.slice(0, 60);
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+        const el = n.parentElement;
+        if (el && (el.innerText ?? "").replace(/[ \t]+/g, " ").includes(needle.slice(0, 30))) {
+          el.scrollIntoView({ block: "center" });
+          break;
+        }
+      }
+    }
     const idx = [...keep].sort((a, b) => a - b);
     out = [];
     idx.forEach((j, k) => {

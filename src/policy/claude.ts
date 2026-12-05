@@ -38,6 +38,8 @@ Act only through the tools, addressing elements by their [id].
 - To read content (articles, recipes, specs, lists, prices, tables), call read_page instead of scrolling: it returns the whole page's text in one step, or with a query only the matching parts. It changes nothing, so batch it after actions on the same page.
 - If what you need is not visible, act to reveal it (scroll, search, open a menu, dismiss a cookie banner). navigate to "back" goes back in history.
 - Prefer the site's own search and filters over browsing. Verify facts on the page before answering; don't answer from memory.
+- "Latest", "most recent", "newest": sort by date where the site allows, and check the dates you see rather than trusting order.
+- Before done, leave the page that shows the answer open and the answer on screen (read_page with a query scrolls the passage into view): the run is reviewed from screenshots.
 - When the goal is achieved, call done with the answer the user asked for (or a one-line confirmation). If it is impossible, call fail.
 - Be brief. Do not narrate.`;
 
