@@ -48,7 +48,7 @@ const sec = (ms: number) => `${(ms / 1000).toFixed(0)}s`;
 async function load(): Promise<Map<string, Row[]>> {
   const out = new Map<string, Row[]>();
   for (const agent of await readdir(RUN_DIR, { withFileTypes: true })) {
-    if (!agent.isDirectory()) continue;
+    if (!agent.isDirectory() && !agent.isSymbolicLink()) continue;
     const rows: Row[] = [];
     for (const t of await readdir(join(RUN_DIR, agent.name))) {
       const dir = join(RUN_DIR, agent.name, t);
