@@ -6,6 +6,7 @@
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test test/*.test.ts",
     "bench": "tsx bench/run.ts",
+    "bench:workflow": "tsx bench/workflow.ts",
     "scu": "tsx src/cli.ts",
     "fixture": "tsx bench/fixture-server.ts"
   },

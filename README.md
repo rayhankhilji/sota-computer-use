@@ -1,16 +1,32 @@
 # sota-computer-use
 
-Computer use that **perceives only surprise, compiles habits, and never sleeps**.
+**The UI is documentation for the API. Read it once.**
 
-Most computer-use agents run the same loop: screenshot → large model → one action → fixed sleep → repeat. That loop throws away work in three ways:
+A web app is five layers: pixels, input, DOM, network and session. Only the network changes anything. Every click exists to help a human produce a few HTTP requests. Today's agents automate the human side, re-reading the screen on every step of every task. This repo watches the UI once, **induces the site's own API program** from the traffic, and from then on calls those operations directly. It runs inside the user's own session, N at a time, guarded, and falls back to the UI to re-learn the moment the site changes. The argument in full: [`docs/FIRST_PRINCIPLES.md`](docs/FIRST_PRINCIPLES.md).
 
-| Waste | What this repo does instead | Status |
+## 100 onboardings: 23 seconds, $0.04
+
+`npm run bench:workflow -- --policy claude --n 100`: create 100 CRM contacts, each with a note (8 UI actions each, 800 in total). Claude Opus 5.5 teaches once; the UI is redesigned mid-run; then the API moves to `/api/v2`.
+
+| | Wall time | Model calls | Model $ | Records correct |
+|---|---|---|---|---|
+| **scu** | **22.9 s** | **8** | **$0.043** | **100/100** |
+| Claude computer use *(est.)* | ~61 min | ~500 | ~$8.80 | |
+| Browser Use *(est.)* | ~130 min | ~1,100 | ~$11.22 | |
+
+- **The tiers.** One item through the UI with the model. 3 through the compiled UI habit (2.4 s each). 95 through the induced API: **17 ms per item** and 2 HTTP requests, with zero model calls.
+- **UI redesign:** the API tier doesn't notice.
+- **API move:** a guard trips on HTTP 410, one item goes back through the UI, the program is re-induced against `/api/v2`, and the batch continues.
+- **The estimates** use per-turn cost and time measured on our own WebVoyager run (same model). They are lower bounds.
+- **Caveat:** the CRM fixture is ours, and it isn't yet measured on third-party apps. See [what this does not claim](docs/FIRST_PRINCIPLES.md#what-this-does-not-claim-yet).
+
+The runtime has three tiers, each falling back to the one before:
+
+| Tier | What runs | Cost per item |
 |---|---|---|
-| **Re-perceiving** what the computer already knows (decoding pixels back into structure) | Read the semantic layer (DOM / accessibility) and send **deltas**: after the first keyframe the model only sees what changed | ✅ v0.1 |
-| **Re-thinking** solved tasks | A **tracing JIT for agents**: a successful run compiles into a guarded program that replays with no model calls, falls back to the model when a guard fails, and patches itself | ✅ v0.1 |
-| **Waiting like a human** | **Event-driven settle**: wait for DOM quiet + pending timers + network idle instead of `sleep(2000)`; let the model **batch** actions it can already see | ✅ v0.1 |
-
-The organising idea is one loop borrowed from predictive coding, branch prediction, and JIT compilers: **predict, act cheaply, and pay for intelligence only when the prediction fails.** See [`docs/DESIGN.md`](docs/DESIGN.md) for the full argument and roadmap.
+| Interpreter | Model reads a semantic snapshot with deltas, acts by element id, batches actions, waits on real page events; network recorded | model turns |
+| Compiled UI habit | Guarded replay of the clicks, no model | ~2 s |
+| **Induced API program** | The site's own requests, with params, dataflow and CSRF tokens templated, run in-page, in batches | **~20 ms** |
 
 ## Live-web results (WebVoyager)
 
@@ -21,7 +37,7 @@ On 60 held-out WebVoyager tasks, with the same model (Claude Opus 5.5), browser 
 
 On the 48 tasks without bot walls the order changes: computer use 93.8%, this agent 89.6%, Browser Use 87.5%. Browser Use's lead on walled sites comes from fetching raw HTML around Cloudflare challenges. Full method, caveats and history: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
-## Results so far (offline benchmark)
+## UI tier (offline benchmark)
 
 `npm run bench` runs the "create a contact" task family against a local CRM fixture with realistic async behaviour (debounced search, 300 ms API latency, redirect after save), then ships a "v2" UI that renames the Save button.
 
@@ -46,14 +62,16 @@ What these numbers do and do not show:
 
 ```bash
 npm install
-npm test            # 12 tests, offline: perception, settle, compile → replay → deopt → patch, policy request shape
-npm run bench       # offline benchmark above
+npm test                  # 22 tests, offline: perception, settle, habits, API induction → batch → guard → re-induce
+npm run bench:workflow    # the 100-step+ workflow benchmark (scripted teach step, no key needed)
+npm run bench             # UI-tier benchmark below
 ```
 
 With Claude as the interpreter (Claude Opus 5.5 by default):
 
 ```bash
 ant auth login      # or set ANTHROPIC_API_KEY
+npm run bench:workflow -- --policy claude --n 100
 npm run bench -- --policy claude --effort low --replays 3 -v
 ```
 
@@ -100,15 +118,18 @@ Requests to Claude opt into server-side refusal fallbacks (`fallbacks: "default"
 | `src/policy/scripted.ts` | Deterministic policy for tests and offline benchmarks |
 | `src/compiler/skill.ts` | Signatures, guard resolution, parameter lifting, result classification |
 | `src/compiler/library.ts` | Habit storage |
-| `src/runtime.ts` | Replay → deopt → interpret → recompile loop, with full accounting |
-| `bench/` | TinyCRM fixture, tasks, benchmark |
+| `src/network/traffic.ts` | Records fetch/XHR exchanges (in the request path, so bodies survive navigation) and the page's session tokens |
+| `src/network/induce.ts` | API induction: params, response dataflow, tokens, constants; keeps writes + answer source + dependencies |
+| `src/network/execute.ts` | In-page batched execution with guards (status class, response shape, missing values) |
+| `src/runtime.ts` | API → compiled replay → interpret tiers, `runBatch` for long workflows, deopt and re-induce, with full accounting |
+| `bench/` | TinyCRM fixture (CSRF, sessions, notes, switchable UI and API versions), tasks, benchmarks |
 
 ## Roadmap
 
 Ordered by expected gain per unit of work. Details in [`docs/DESIGN.md`](docs/DESIGN.md).
 
 1. **Real-model benchmark suite**: more task families and sites, success rate over N runs, cost per *completed* task.
-2. **Network-layer compilation**: the substrate already logs XHR/fetch. Lift a GUI trace into direct API calls, so the GUI becomes a slow spec for the backend.
+2. **Network-layer compilation** ✅ shipped (see above). Next: third-party apps (WebArena's template-based sites), calling the page's own JS for signed requests, and loops/branches induced from several runs.
 3. **Reversible substrate**: snapshot and fork browser contexts and VMs, explore branches in parallel, and hold back side effects (send, pay, delete) as explicit commit points.
 4. **Speculative action batches**: a small model proposes the next *k* actions and the large model verifies them in one pass.
 5. **Predicted next screen**: the policy predicts the delta its action will cause, and a mismatch becomes the error signal, which gives post-conditions for free.

@@ -2,13 +2,21 @@
  * The runtime: predict, act cheaply, and pay for intelligence only when a
  * prediction fails.
  *
+ *   0. If an API program was induced for this task template, skip the UI:
+ *      call the site's own endpoints from inside the page (no model calls, no
+ *      UI actions, no rendering). Batches run in parallel.
  *   1. If a compiled habit exists for this task template, replay it. Every
  *      step is guarded; replays use no model calls.
  *   2. If a guard fails, deoptimise: hand the current screen to the model
  *      (the interpreter), which finishes the task.
  *   3. Record what the interpreter did and (re)compile the habit, so the next
- *      run of this task is a replay again.
+ *      run of this task is a replay again; record the network traffic the UI
+ *      caused and induce an API program from it, so the next run skips the UI.
  */
+import { induce, type ApiProgram } from "./network/induce.js";
+import { runBatch, type ItemOutcome } from "./network/execute.js";
+import type { ApiLibrary } from "./network/library.js";
+import { TrafficRecorder } from "./network/traffic.js";
 import { renderDelta, renderFull, samePage } from "./perception/render.js";
 import type { Extractor, Policy } from "./policy/policy.js";
 import type { SkillLibrary } from "./compiler/library.js";
@@ -42,7 +50,7 @@ import {
   type Usage,
 } from "./types.js";
 
-export type Mode = "interpreted" | "compiled" | "compiled+deopt";
+export type Mode = "api" | "interpreted" | "compiled" | "compiled+deopt";
 
 export interface RunReport {
   goal: string;
@@ -68,6 +76,10 @@ export interface RunReport {
   };
   deopt?: { at: number; reason: string };
   skill?: { key: string; version: number; steps: number };
+  /** HTTP requests the API tier made (api mode only). */
+  requests?: number;
+  /** Set when this run induced (or re-induced) an API program. */
+  induced?: { version: number; steps: number } | { failed: string };
   /** Human-readable action history. */
   history: string[];
 }
@@ -84,6 +96,15 @@ export interface RuntimeOptions {
   onStep?: (action: Action, ok: boolean) => Promise<void>;
   /** Stop interpreting after this much wall time. */
   deadlineMs?: number;
+  /** Induced API programs. Omit to disable the network tier. */
+  api?: ApiLibrary;
+}
+
+export interface BatchReport {
+  reports: RunReport[];
+  wallMs: number;
+  /** How many items ran through each tier. */
+  tiers: Record<Mode, number>;
 }
 
 const SCREENSHOT_TOKENS = Math.ceil((1280 * 800) / 750);
@@ -120,12 +141,117 @@ export class Runtime {
     this.opts.log?.(s);
   }
 
+  private recorder?: TrafficRecorder;
+  private traffic(): TrafficRecorder {
+    this.recorder ??= new TrafficRecorder(this.sub.context);
+    return this.recorder;
+  }
+
   async run(task: Task): Promise<RunReport> {
     const t0 = performance.now();
     const goal = renderGoal(task);
-    const m = new Meter();
     const compile = this.opts.compile !== false;
-    m.settleMs += await this.sub.goto(task.startUrl);
+    const api = compile ? this.opts.api : undefined;
+    const settle = await this.sub.goto(task.startUrl);
+
+    let apiDeopt: RunReport["deopt"];
+    const program = api ? await api.get(task.template) : undefined;
+    if (program) {
+      const [o] = await runBatch(this.sub.page, program, [task.params], 1);
+      const r = await this.recordApiRun(program, o!);
+      if (o!.ok) return this.apiReport(goal, o!, t0, settle);
+      this.log(`API guard failed at step ${o!.at! + 1}: ${o!.reason} — falling back to the UI`);
+      apiDeopt = { at: o!.at ?? 0, reason: `api: ${o!.reason}` };
+      void r;
+    }
+    const report = await this.runUi(task, goal, t0, settle);
+    if (apiDeopt && !report.deopt) report.deopt = apiDeopt;
+    return report;
+  }
+
+  /**
+   * Run many instances of one task template. The first instance teaches the
+   * runtime (UI, then induction); the rest go through the API tier in
+   * parallel. An item that fails a guard falls back to the UI, which re-learns
+   * the API, and the remaining items retry once with the new program.
+   */
+  async runBatch(tasks: Task[], concurrency = 8): Promise<BatchReport> {
+    const t0 = performance.now();
+    const reports: (RunReport | undefined)[] = new Array(tasks.length);
+    const api = this.opts.compile !== false ? this.opts.api : undefined;
+    let pending = tasks.map((_, i) => i);
+    if (!tasks.length) return { reports: [], wallMs: 0, tiers: { api: 0, interpreted: 0, compiled: 0, "compiled+deopt": 0 } };
+
+    for (let round = 0; round < 3 && pending.length; round++) {
+      let program = api ? await api.get(tasks[pending[0]!]!.template) : undefined;
+      if (!program) {
+        // Teach: one instance through the UI (which induces a program if it can).
+        const i = pending.shift()!;
+        reports[i] = await this.run(tasks[i]!);
+        program = api ? await api.get(tasks[i]!.template) : undefined;
+        if (!program) break;
+      }
+      if (!pending.length) break;
+      const settle = await this.sub.goto(tasks[pending[0]!]!.startUrl);
+      const tb = performance.now();
+      const outcomes = await runBatch(this.sub.page, program, pending.map((i) => tasks[i]!.params), concurrency);
+      const failed: number[] = [];
+      outcomes.forEach((o, k) => {
+        const i = pending[k]!;
+        if (o.ok) reports[i] = this.apiReport(renderGoal(tasks[i]!), o, tb, k === 0 ? settle : 0);
+        else failed.push(i);
+      });
+      await this.recordApiRun(program, ...outcomes);
+      if (!failed.length) {
+        pending = [];
+        break;
+      }
+      const first = outcomes[pending.indexOf(failed[0]!)]!;
+      this.log(`API guard failed for ${failed.length} item(s): ${first.reason} — re-learning through the UI`);
+      await api!.drop(tasks[failed[0]!]!.template);
+      pending = failed;
+    }
+    // Anything left runs one at a time through the UI tiers.
+    for (const i of pending) reports[i] ??= await this.run(tasks[i]!);
+    const done = reports.map((r, i) => r ?? ({ goal: renderGoal(tasks[i]!), mode: "interpreted", success: false, result: "not run" } as RunReport));
+    const tiers: Record<Mode, number> = { api: 0, interpreted: 0, compiled: 0, "compiled+deopt": 0 };
+    done.forEach((r) => tiers[r.mode]++);
+    return { reports: done, wallMs: performance.now() - t0, tiers };
+  }
+
+  private async recordApiRun(program: ApiProgram, ...outcomes: ItemOutcome[]) {
+    program.stats.runs += outcomes.length;
+    program.stats.failures += outcomes.filter((o) => !o.ok).length;
+    if (outcomes.every((o) => o.ok)) await this.opts.api?.save(program);
+    else await this.opts.api?.drop(program.template);
+    return program;
+  }
+
+  private apiReport(goal: string, o: ItemOutcome, t0: number, settleMs: number): RunReport {
+    return {
+      goal,
+      mode: "api",
+      success: o.ok,
+      result: o.result ?? o.reason ?? "",
+      actions: 0,
+      turns: 0,
+      usage: emptyUsage(),
+      costUSD: 0,
+      wallMs: performance.now() - t0,
+      settleMs,
+      perception: { sentTokensEst: 0, fullTokensEst: 0, screenshotTokensEst: 0 },
+      requests: o.requests,
+      history: [`api: ${o.requests} request(s) in ${Math.round(o.ms)}ms`],
+    };
+  }
+
+  /** The UI tiers: compiled replay, deopt to the model, recompile, and induce the API from the traffic. */
+  private async runUi(task: Task, goal: string, t0: number, settle: number): Promise<RunReport> {
+    const m = new Meter();
+    m.settleMs += settle;
+    const compile = this.opts.compile !== false;
+    const recorder = this.opts.api && compile ? this.traffic() : undefined;
+    await recorder?.start();
 
     const skill = compile ? await this.lib.get(task.template) : undefined;
     let prefix: Step[] = [];
@@ -147,7 +273,9 @@ export class Runtime {
           result = ex.result;
         }
         await this.lib.save({ ...skill, updatedAt: new Date().toISOString() });
-        return this.report(goal, "compiled", true, result, m, t0, undefined, skill);
+        const rep2 = this.report(goal, "compiled", true, result, m, t0, undefined, skill);
+        rep2.induced = await this.induceFrom(recorder, task, result);
+        return rep2;
       }
       // Deoptimise: keep the prefix that held, let the model take it from here.
       this.log(`guard failed at step ${rep.at + 1}: ${rep.reason} — handing over to the model`);
@@ -182,7 +310,33 @@ export class Runtime {
     } else if (skill) {
       await this.lib.save(skill); // keep updated stats
     }
-    return this.report(goal, skill ? "compiled+deopt" : "interpreted", success, result, m, t0, deopt, saved);
+    const rep = this.report(goal, skill ? "compiled+deopt" : "interpreted", success, result, m, t0, deopt, saved);
+    if (success) rep.induced = await this.induceFrom(recorder, task, result);
+    else await recorder?.stop();
+    return rep;
+  }
+
+  private async induceFrom(recorder: TrafficRecorder | undefined, task: Task, result: string): Promise<RunReport["induced"]> {
+    if (!recorder || !this.opts.api) return undefined;
+    const exchanges = await recorder.stop();
+    const prev = await this.opts.api.get(task.template);
+    const out = induce({
+      key: skillKey(task.template),
+      template: task.template,
+      exchanges,
+      tokens: recorder.tokens,
+      params: task.params,
+      result,
+      origin: new URL(task.startUrl).origin,
+    });
+    if (!out.ok) {
+      this.log(`no API program: ${out.reason}`);
+      return { failed: out.reason };
+    }
+    out.program.version = (prev?.version ?? 0) + 1;
+    await this.opts.api.save(out.program);
+    this.log(`induced API program v${out.program.version}: ${out.program.steps.map((s) => `${s.method} ${s.url}`).join(" → ")}`);
+    return { version: out.program.version, steps: out.program.steps.length };
   }
 
   /** Execute a compiled habit. No model calls; every step is guarded. */
