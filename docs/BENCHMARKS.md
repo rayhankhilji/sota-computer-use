@@ -1,4 +1,60 @@
-# Benchmark results (WebVoyager, December 2026)
+# Benchmark results (December 2026)
+
+## WebArena-Verified, hard subset
+
+[WebArena-Verified](https://github.com/ServiceNow/webarena-verified) is ServiceNow's audited release of WebArena. Every task, reference answer and checker has been reviewed by hand.
+- **Apps:** real web apps run locally in Docker (a Magento admin panel, a Magento shop, a Postmill forum).
+- **Scoring:** deterministic, with no AI judge. The official evaluator checks the agent's final JSON answer and the **HTTP requests it actually sent**. A "change the page title" task passes only if the save request carried the new title.
+- **Hard subset:** 258 tasks chosen because the 8 agents in the authors' study mostly failed them; 48% have a predicted success rate of 20% or less.
+
+**What we ran:** all hard-subset tasks for the three sites that fit on our machine's disk: Shopping Admin 55, Shopping 56, Reddit 42, plus the 5 that use both Shopping and Reddit. That's **158 of 258**.
+- **GitLab (57 tasks):** not run. Its image is about 34 GB unpacked, more than was left on the disk next to the other three.
+- **Wikipedia and Map (36 tasks):** not run. They need roughly 60 to 100 GB of data downloads.
+
+**Setup:**
+- Both agents use the same Claude model at effort `medium`, with caps of 50 model calls and 15 minutes per task.
+- Both get the benchmark's **official prompt** (`examples/prompts/<site>.md`), unmodified.
+- Both log in through the images' header auto-login and have their HAR recorded the same way.
+- A site is reset to its pristine image after any task that sent a state-changing request.
+- Each task was run once per agent, in the same order; the two agents ran one after the other, not at the same time.
+- The agent was not changed after the first smoke test: no tuning on these tasks.
+
+| Agent | Passed | Success | 95% CI | $/task | Median time | Mean time | Model calls/task | Input tokens/task |
+|---|---|---|---|---|---|---|---|---|
+| **scu** | 117/158 | **74.1%** | 66.7–80.3% | **$0.085** | **24 s** | **31 s** | **5.8** | **59k** |
+| Claude computer use | 118/158 | **74.7%** | 67.4–80.8% | $0.181 | 46 s | 71 s | 9.9 | 197k |
+
+| | n | scu | computer use |
+|---|---|---|---|
+| Reddit | 42 | 85.7% | 92.9% |
+| Shopping | 56 | 71.4% | 69.6% |
+| Shopping Admin | 55 | 70.9% | 72.7% |
+| Reddit + Shopping | 5 | 40.0% | 0.0% |
+| *Retrieve* | 54 | 74.1% | 81.5% |
+| *Mutate* | 88 | 73.9% | 71.6% |
+| *Navigate* | 16 | 75.0% | 68.8% |
+
+**Reading it:**
+- **Accuracy is a tie.** Only one of the two agents passed 15 tasks: 7 scu, 8 computer use (exact McNemar p = 1.0). 110 tasks were passed by both and 125 by at least one.
+- **Cost and time are not a tie.** On the same tasks scu used **2.1x less money**, **2.3x less time** and **3.3x fewer input tokens**. In total that is $13.47 against $28.54, and 82 minutes against 187.
+- **Computer use is better at reading:** retrieve tasks, 81.5% against 74.1%.
+- **scu is slightly better at changing things:** mutate and navigate tasks.
+- **For reference:** a [third-party report](https://arxiv.org/abs/2611.02102) lists about 70% for the same model on the *full* 812-task set. We could only read that number in a summary, not the paper's own table, and we found no published hard-subset numbers.
+
+**Where scu fails (41 tasks), from the evaluator's messages:**
+- **Answer content (14):** the wrong sort order ("most recent" read off a feed sorted by popularity), lists missing an item, full product names where only an attribute was asked for, or a found answer where the correct status was "not found".
+- **Changes that weren't made (23):**
+  - it typed a form but never submitted it, yet still reported success;
+  - it used bulk actions that this image deliberately disables, without checking the result;
+  - it changed the right thing through a different page from the one the checker expects (bulk attribute update instead of the product's save);
+  - wrong field values.
+- **Wrong final page (4):** NAVIGATE tasks that ended on a page with the wrong filter or sort.
+
+The most common failure is reporting success without checking the outcome. A verify step after state-changing actions is the obvious next fix. It has not been applied or measured here.
+
+Reproduce: `eval/webarena/run.ts` (`--agent scu` or `--agent claude-computer-use`), `eval/webarena/report.ts`. Per-task results: [`eval/results/wav-hard.json`](../eval/results/wav-hard.json), [`eval/results/wav-hard.md`](../eval/results/wav-hard.md).
+
+## WebVoyager
 
 Three ways of putting **the same model** (`claude-opus-5-5`, effort `medium`) on the web, run head to head on live WebVoyager tasks:
 

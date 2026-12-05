@@ -28,6 +28,17 @@ The runtime has three tiers, each falling back to the one before:
 | Compiled UI habit | Guarded replay of the clicks, no model | ~2 s |
 | **Induced API program** | The site's own requests, with params, dataflow and CSRF tokens templated, run in-page, in batches | **~20 ms** |
 
+## WebArena-Verified (hard subset)
+
+On 158 tasks from ServiceNow's audited WebArena hard subset (real Magento admin, Magento shop and forum apps, scored deterministically by the official evaluator from the agent's answer and its actual HTTP requests), with the same model and the official prompt for both agents:
+
+| Agent | Success | $/task | Mean time | Input tokens/task |
+|---|---|---|---|---|
+| **scu** | 74.1% | **$0.085** | **31 s** | **59k** |
+| Claude computer use | 74.7% | $0.181 | 71 s | 197k |
+
+The two are level on accuracy (McNemar p = 1.0). scu is 2.1x cheaper and 2.3x faster. GitLab, Wikipedia and Map tasks were not run (disk). Details and failure analysis: [docs/BENCHMARKS.md](docs/BENCHMARKS.md#webarena-verified-hard-subset).
+
 ## Live-web results (WebVoyager)
 
 On 60 held-out WebVoyager tasks, with the same model (Claude Opus 5.5), browser and judge for every agent:

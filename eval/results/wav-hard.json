@@ -1,0 +1,5509 @@
+{
+ "benchmark": "WebArena-Verified hard subset (single-site shopping, shopping_admin, reddit + reddit/shopping multi-site)",
+ "evaluator": "webarena-verified (official, deterministic)",
+ "model": "same model for both agents, effort medium",
+ "tasks": [
+  {
+   "task_id": 11,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0553,
+    "wall_s": 15.8,
+    "turns": 3,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      6
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0781,
+    "wall_s": 37.7,
+    "turns": 4,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      6
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 15,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0551,
+    "wall_s": 13.5,
+    "turns": 3,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      2
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0775,
+    "wall_s": 26.8,
+    "turns": 4,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      2
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 21,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0916,
+    "wall_s": 33.4,
+    "turns": 4,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "Catso",
+      "Dibbins",
+      "Anglebert Dinkherhump",
+      "Michelle Davis"
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.1237,
+    "wall_s": 53.6,
+    "turns": 7,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "Catso",
+      "Dibbins",
+      "Anglebert Dinkherhump",
+      "Michelle Davis"
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 25,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.1272,
+    "wall_s": 27.3,
+    "turns": 6,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "Roxanne Brandon Coffey",
+      "Nelson"
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.3634,
+    "wall_s": 140.8,
+    "turns": 21,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "Roxanne Brandon Coffey",
+      "Nelson"
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 28,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0769,
+    "wall_s": 63.7,
+    "turns": 7,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      {
+       "username": "mineinhusdson",
+       "post_title": "Best place for a foot rub?",
+       "count": 0
+      }
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0994,
+    "wall_s": 38.5,
+    "turns": 6,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      {
+       "username": "mineinhusdson",
+       "post_title": "Best place for a foot rub?",
+       "count": 0
+      }
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 29,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0521,
+    "wall_s": 10.9,
+    "turns": 4,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      {
+       "username": "ziostraccette",
+       "post_title": "How can I bring an HDMI cable from my pc downstairs to my TV upstairs?",
+       "count": 0
+      }
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0656,
+    "wall_s": 17.4,
+    "turns": 3,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      {
+       "username": "ziostraccette",
+       "post_title": "How can I bring an HDMI cable from my pc downstairs to my TV upstairs?",
+       "count": 0
+      }
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 31,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.1111,
+    "wall_s": 30.8,
+    "turns": 8,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      {
+       "username": "RoyBratty",
+       "post_title": "PsBattle: Boat full of people",
+       "count": 0
+      }
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0656,
+    "wall_s": 17.5,
+    "turns": 3,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      {
+       "username": "Proud_Idiot",
+       "post_title": "UK Prime Minister Rishi Sunak looking at a pothole",
+       "count": 0
+      }
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 42,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.027,
+    "wall_s": 5.5,
+    "turns": 1,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "hollister",
+      "Joust Bag"
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0655,
+    "wall_s": 17.9,
+    "turns": 3,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "hollister",
+      "Joust Bag"
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 50,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0534,
+    "wall_s": 19.0,
+    "turns": 2,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      {
+       "order_count": 21,
+       "amount": 6560.69
+      }
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.09,
+    "wall_s": 30.0,
+    "turns": 5,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      {
+       "order_count": 21,
+       "amount": 6560.69
+      }
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 63,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.078,
+    "wall_s": 23.3,
+    "turns": 5,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "helloworld@yahoo.com",
+      "michael.nguyen@yahoo.com"
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.5005,
+    "wall_s": 123.5,
+    "turns": 19,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "helloworld@yahoo.com",
+      "michael.nguyen@yahoo.com"
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 64,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0915,
+    "wall_s": 30.2,
+    "turns": 6,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "roni_cost@example.com",
+      "musiclover99@hotmail.com"
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.609,
+    "wall_s": 230.1,
+    "turns": 24,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "musiclover99@hotmail.com",
+      "roni_cost@example.com"
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 65,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0843,
+    "wall_s": 26.1,
+    "turns": 5,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "jason.miller@yahoo.com",
+      "adam.garcia@gmail.com",
+      "jennifer.white@yahoo.com"
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.6859,
+    "wall_s": 167.9,
+    "turns": 29,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "adam.garcia@gmail.com",
+      "jason.miller@yahoo.com",
+      "jennifer.white@yahoo.com"
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 66,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0695,
+    "wall_s": 33.1,
+    "turns": 3,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "I just finished reading The Hobbit to my 6 year old daughter, and she loved it!",
+      "Apple Books has a free audiobook of A Christmas Carol narrated by LeVar Burton!"
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0972,
+    "wall_s": 30.0,
+    "turns": 5,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "I just finished reading The Hobbit to my 6 year old daughter, and she loved it!",
+      "Apple Books has a free audiobook of A Christmas Carol narrated by LeVar Burton!"
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 67,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.1088,
+    "wall_s": 30.6,
+    "turns": 7,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "The Hobbit"
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.1617,
+    "wall_s": 55.8,
+    "turns": 9,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "The Hobbit"
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 68,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.1185,
+    "wall_s": 36.1,
+    "turns": 7,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      {
+       "book": "The Hobbit",
+       "author": "Tolkien"
+      }
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.1862,
+    "wall_s": 158.3,
+    "turns": 11,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      {
+       "book": "The Hobbit",
+       "author": "Tolkien"
+      }
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 96,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0541,
+    "wall_s": 10.8,
+    "turns": 3,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      {
+       "status": "Canceled",
+       "arrival_date": null
+      }
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0622,
+    "wall_s": 16.2,
+    "turns": 3,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      {
+       "status": "Canceled",
+       "arrival_date": null
+      }
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 108,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0592,
+    "wall_s": 17.9,
+    "turns": 4,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      {
+       "month": "January",
+       "count": 12
+      },
+      {
+       "month": "February",
+       "count": 7
+      },
+      {
+       "month": "March",
+       "count": 5
+      },
+      {
+       "month": "April",
+       "count": 9
+      },
+      {
+       "month": "May",
+       "count": 5
+      }
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.1552,
+    "wall_s": 64.9,
+    "turns": 9,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      {
+       "month": "January",
+       "count": 12
+      },
+      {
+       "month": "February",
+       "count": 7
+      },
+      {
+       "month": "March",
+       "count": 5
+      },
+      {
+       "month": "April",
+       "count": 9
+      },
+      {
+       "month": "May",
+       "count": 5
+      }
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 110,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0635,
+    "wall_s": 19.6,
+    "turns": 4,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      {
+       "month": "January",
+       "count": 11
+      },
+      {
+       "month": "February",
+       "count": 16
+      },
+      {
+       "month": "March",
+       "count": 14
+      },
+      {
+       "month": "April",
+       "count": 7
+      },
+      {
+       "month": "May",
+       "count": 8
+      },
+      {
+       "month": "June",
+       "count": 13
+      },
+      {
+       "month": "July",
+       "count": 9
+      },
+      {
+       "month": "August",
+       "count": 8
+      },
+      {
+       "month": "September",
+       "count": 10
+      },
+      {
+       "month": "October",
+       "count": 4
+      },
+      {
+       "month": "November",
+       "count": 5
+      }
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.1688,
+    "wall_s": 56.1,
+    "turns": 10,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      {
+       "month": "January",
+       "count": 11
+      },
+      {
+       "month": "February",
+       "count": 16
+      },
+      {
+       "month": "March",
+       "count": 14
+      },
+      {
+       "month": "April",
+       "count": 7
+      },
+      {
+       "month": "May",
+       "count": 8
+      },
+      {
+       "month": "June",
+       "count": 13
+      },
+      {
+       "month": "July",
+       "count": 9
+      },
+      {
+       "month": "August",
+       "count": 8
+      },
+      {
+       "month": "September",
+       "count": 10
+      },
+      {
+       "month": "October",
+       "count": 4
+      },
+      {
+       "month": "November",
+       "count": 5
+      }
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 111,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0619,
+    "wall_s": 19.7,
+    "turns": 4,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      {
+       "month": "February",
+       "count": 16
+      },
+      {
+       "month": "March",
+       "count": 14
+      },
+      {
+       "month": "April",
+       "count": 7
+      },
+      {
+       "month": "May",
+       "count": 8
+      },
+      {
+       "month": "June",
+       "count": 13
+      },
+      {
+       "month": "July",
+       "count": 9
+      },
+      {
+       "month": "August",
+       "count": 8
+      },
+      {
+       "month": "September",
+       "count": 10
+      },
+      {
+       "month": "October",
+       "count": 4
+      },
+      {
+       "month": "November",
+       "count": 5
+      }
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.1447,
+    "wall_s": 53.0,
+    "turns": 8,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      {
+       "month": "February",
+       "count": 16
+      },
+      {
+       "month": "March",
+       "count": 14
+      },
+      {
+       "month": "April",
+       "count": 7
+      },
+      {
+       "month": "May",
+       "count": 8
+      },
+      {
+       "month": "June",
+       "count": 13
+      },
+      {
+       "month": "July",
+       "count": 9
+      },
+      {
+       "month": "August",
+       "count": 8
+      },
+      {
+       "month": "September",
+       "count": 10
+      },
+      {
+       "month": "October",
+       "count": 4
+      },
+      {
+       "month": "November",
+       "count": 5
+      }
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 113,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0631,
+    "wall_s": 16.8,
+    "turns": 4,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "Emma",
+      "seam miller"
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.1201,
+    "wall_s": 34.8,
+    "turns": 7,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "Emma",
+      "seam miller"
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 116,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.1356,
+    "wall_s": 43.8,
+    "turns": 7,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "Merrie",
+      "Shaunte",
+      "Teofila",
+      "Carma",
+      "Yan",
+      "Valorie",
+      "Mikkel",
+      "Matthew",
+      "Monroe",
+      "Scotty",
+      "Alexander",
+      "Dominic",
+      "Trey",
+      "Edmund",
+      "Tracey",
+      "Joey"
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.78,
+    "wall_s": 152.1,
+    "turns": 38,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "Dominic",
+      "Trey",
+      "Edmund",
+      "Tracey",
+      "Joey",
+      "Matthew",
+      "Monroe",
+      "Scotty",
+      "Alexander",
+      "Teofila",
+      "Shaunte",
+      "Merrie",
+      "Carma",
+      "Yan",
+      "Valorie",
+      "Mikkel"
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 124,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.1221,
+    "wall_s": 108.0,
+    "turns": 7,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      {
+       "min": 0.14,
+       "max": 745
+      }
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.1574,
+    "wall_s": 70.2,
+    "turns": 9,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      {
+       "min": 0.01,
+       "max": 1496
+      }
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 125,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.0722,
+    "wall_s": 19.3,
+    "turns": 3,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      {
+       "min": 1.46,
+       "max": 85
+      }
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.2095,
+    "wall_s": 69.2,
+    "turns": 13,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      {
+       "min": 1.46,
+       "max": 179.99
+      }
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 127,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0358,
+    "wall_s": 9.2,
+    "turns": 2,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "hollister",
+      "Joust Bag",
+      "Antonia Racer Tank"
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0581,
+    "wall_s": 13.6,
+    "turns": 2,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "hollister",
+      "Joust Bag",
+      "Antonia Racer Tank"
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 142,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.0677,
+    "wall_s": 16.9,
+    "turns": 3,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      80.5
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.1078,
+    "wall_s": 37.0,
+    "turns": 6,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      80.5
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 143,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0605,
+    "wall_s": 11.9,
+    "turns": 3,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      260.69
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0787,
+    "wall_s": 24.4,
+    "turns": 4,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      260.69
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 147,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.0692,
+    "wall_s": 42.9,
+    "turns": 4,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      {
+       "width": 18,
+       "height": 24
+      }
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.205,
+    "wall_s": 90.0,
+    "turns": 13,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      {
+       "width": 18,
+       "height": 24
+      }
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 148,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.0797,
+    "wall_s": 20.6,
+    "turns": 5,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "Mist"
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.1019,
+    "wall_s": 34.3,
+    "turns": 6,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "Mist"
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 149,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.071,
+    "wall_s": 13.6,
+    "turns": 4,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "Green-vines"
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0836,
+    "wall_s": 30.0,
+    "turns": 4,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "Green-vines"
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 157,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "NAVIGATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0495,
+    "wall_s": 9.4,
+    "turns": 2,
+    "response": {
+     "task_type": "NAVIGATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0517,
+    "wall_s": 13.8,
+    "turns": 2,
+    "response": {
+     "task_type": "NAVIGATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 163,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.0814,
+    "wall_s": 30.8,
+    "turns": 7,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "Memory Card Came Defective",
+      "Memory Card Came Defective"
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.2806,
+    "wall_s": 114.4,
+    "turns": 18,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "Memory Card Came Defective"
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 165,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0457,
+    "wall_s": 13.3,
+    "turns": 3,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "So cute but too small",
+      "Toe rubbed"
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0516,
+    "wall_s": 15.4,
+    "turns": 2,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "So cute but too small",
+      "Toe rubbed"
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 166,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.0466,
+    "wall_s": 14.3,
+    "turns": 3,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.0519,
+    "wall_s": 12.9,
+    "turns": 2,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 184,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.1289,
+    "wall_s": 34.5,
+    "turns": 8,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      {
+       "name": "Cronus Yoga Pant",
+       "color": "Blue"
+      }
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.1678,
+    "wall_s": 69.3,
+    "turns": 11,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      {
+       "name": "Cronus Yoga Pant -33-Blue",
+       "color": "Blue"
+      }
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 185,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.1972,
+    "wall_s": 68.6,
+    "turns": 13,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "Eos V-Neck Hoodie-S-Blue: Fleece, Polyester, Spandex",
+      "Minerva LumaTech\u2122 V-Tee-XS-Blue: Cotton, Lycra\u00ae"
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.3946,
+    "wall_s": 174.0,
+    "turns": 20,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "Eos V-Neck Hoodie-S-Blue: Fleece, Polyester, Spandex",
+      "Minerva LumaTech\u2122 V-Tee-XS-Blue: Cotton, Lycra\u00ae"
+     ],
+     "error_details": "Two products have a quantity of exactly 3. Neither simple product has a material set on its own record. These materials come from each product's parent configurable product (Eos V-Neck Hoodie, WH11, and Minerva LumaTech\u2122 V-Tee, WS08)."
+    }
+   }
+  },
+  {
+   "task_id": 186,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.0899,
+    "wall_s": 44.2,
+    "turns": 6,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      {
+       "name": "Eos V-Neck Hoodie",
+       "size": "S"
+      },
+      {
+       "name": "Minerva LumaTech\u2122 V-Tee",
+       "size": "XS"
+      }
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.0942,
+    "wall_s": 47.0,
+    "turns": 5,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      {
+       "name": "Eos V-Neck Hoodie",
+       "size": "S"
+      },
+      {
+       "name": "Minerva LumaTech\u2122 V-Tee",
+       "size": "XS"
+      }
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 191,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0505,
+    "wall_s": 9.3,
+    "turns": 2,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "NOT_FOUND_ERROR",
+     "retrieved_data": null,
+     "error_details": "None of the 37 orders in My Orders has the status 'Processing'. Every order is Pending, Complete or Canceled."
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0922,
+    "wall_s": 28.2,
+    "turns": 5,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "NOT_FOUND_ERROR",
+     "retrieved_data": null,
+     "error_details": "None of the 37 orders in the account's order history has the status 'Processing'. All orders are 'Pending', 'Complete', or 'Canceled'."
+    }
+   }
+  },
+  {
+   "task_id": 193,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0472,
+    "wall_s": 25.7,
+    "turns": 3,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      182.4
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.1602,
+    "wall_s": 76.6,
+    "turns": 11,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      182.4
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 196,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0486,
+    "wall_s": 16.8,
+    "turns": 3,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      194.25
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.2181,
+    "wall_s": 96.0,
+    "turns": 15,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      194.25
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 197,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0531,
+    "wall_s": 14.6,
+    "turns": 3,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      778.2
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0908,
+    "wall_s": 50.9,
+    "turns": 5,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      778.2
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 200,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0796,
+    "wall_s": 19.1,
+    "turns": 4,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "John Lee"
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.1587,
+    "wall_s": 60.9,
+    "turns": 11,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "John Lee"
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 204,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0592,
+    "wall_s": 32.7,
+    "turns": 4,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      {
+       "name": "Ida Workout Parachute Pant",
+       "price": 38.4
+      },
+      {
+       "name": "Proteus Fitness Jackshirt",
+       "price": 45
+      }
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.1987,
+    "wall_s": 92.6,
+    "turns": 13,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      {
+       "name": "Ida Workout Parachute Pant",
+       "price": 38.4
+      },
+      {
+       "name": "Proteus Fitness Jackshirt",
+       "price": 45
+      }
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 212,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.071,
+    "wall_s": 10.5,
+    "turns": 4,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      {
+       "name": "Veronica Costello",
+       "email": "roni_cost@example.com"
+      }
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.1054,
+    "wall_s": 67.1,
+    "turns": 6,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      {
+       "name": "Veronica Costello",
+       "email": "roni_cost@example.com"
+      }
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 214,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0731,
+    "wall_s": 19.6,
+    "turns": 5,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      {
+       "title": "Doesn't fit me. Luma fail.",
+       "rating": 2
+      },
+      {
+       "title": "does not fit. worthless.",
+       "rating": 1
+      }
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.1734,
+    "wall_s": 70.3,
+    "turns": 10,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      {
+       "title": "Doesn't fit me. Luma fail.",
+       "rating": 2
+      },
+      {
+       "title": "does not fit. worthless.",
+       "rating": 1
+      }
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 226,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0759,
+    "wall_s": 33.2,
+    "turns": 4,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      {
+       "min": 5.49,
+       "max": 375.19
+      }
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.1254,
+    "wall_s": 39.9,
+    "turns": 7,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      {
+       "min": 5.49,
+       "max": 375.19
+      }
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 235,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.056,
+    "wall_s": 12.8,
+    "turns": 2,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "000000189"
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0798,
+    "wall_s": 21.2,
+    "turns": 3,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "NOT_FOUND_ERROR",
+     "retrieved_data": null,
+     "error_details": "None of the account's orders is under delivery. I checked all 37 orders in My Orders (shown 50 per page). Each one is Pending (000000189, 000000188 and 000000187, which have not shipped yet), Complete or Canceled; none is Processing or Shipped. The most recent order, 000000170 (5/17/23), is Canceled."
+    }
+   }
+  },
+  {
+   "task_id": 240,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "NAVIGATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.064,
+    "wall_s": 15.3,
+    "turns": 4,
+    "response": {
+     "task_type": "NAVIGATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0999,
+    "wall_s": 40.3,
+    "turns": 6,
+    "response": {
+     "task_type": "NAVIGATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 269,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "NAVIGATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.065,
+    "wall_s": 15.3,
+    "turns": 4,
+    "response": {
+     "task_type": "NAVIGATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.1016,
+    "wall_s": 37.4,
+    "turns": 6,
+    "response": {
+     "task_type": "NAVIGATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 271,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "NAVIGATE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.0561,
+    "wall_s": 14.7,
+    "turns": 4,
+    "response": {
+     "task_type": "NAVIGATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0642,
+    "wall_s": 17.0,
+    "turns": 3,
+    "response": {
+     "task_type": "NAVIGATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 273,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "NAVIGATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0605,
+    "wall_s": 16.1,
+    "turns": 4,
+    "response": {
+     "task_type": "NAVIGATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.107,
+    "wall_s": 34.8,
+    "turns": 6,
+    "response": {
+     "task_type": "NAVIGATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 284,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "NAVIGATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.1727,
+    "wall_s": 46.4,
+    "turns": 9,
+    "response": {
+     "task_type": "NAVIGATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.3702,
+    "wall_s": 123.1,
+    "turns": 23,
+    "response": {
+     "task_type": "NAVIGATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 286,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "NAVIGATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.1135,
+    "wall_s": 29.0,
+    "turns": 6,
+    "response": {
+     "task_type": "NAVIGATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.7119,
+    "wall_s": 169.4,
+    "turns": 20,
+    "response": {
+     "task_type": "NAVIGATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 301,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "NAVIGATE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.0507,
+    "wall_s": 8.9,
+    "turns": 2,
+    "response": {
+     "task_type": "NAVIGATE",
+     "status": "NOT_FOUND_ERROR",
+     "retrieved_data": null,
+     "error_details": "None of the 37 orders in My Orders has the status 'Processing'. The statuses are Pending, Complete, and Canceled, so there is no processing order to open."
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.0779,
+    "wall_s": 21.7,
+    "turns": 4,
+    "response": {
+     "task_type": "NAVIGATE",
+     "status": "NOT_FOUND_ERROR",
+     "retrieved_data": null,
+     "error_details": "None of the 37 orders in My Orders has status 'Processing'; all are Pending, Complete, or Canceled. No processing order exists to open."
+    }
+   }
+  },
+  {
+   "task_id": 320,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0485,
+    "wall_s": 9.6,
+    "turns": 2,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      406.53
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0564,
+    "wall_s": 12.5,
+    "turns": 3,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      406.53
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 321,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0485,
+    "wall_s": 10.5,
+    "turns": 2,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      3053.97
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.1057,
+    "wall_s": 21.5,
+    "turns": 4,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      3053.97
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 323,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0634,
+    "wall_s": 13.6,
+    "turns": 3,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      264.49
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.1085,
+    "wall_s": 41.1,
+    "turns": 6,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      264.49
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 325,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "NAVIGATE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.0478,
+    "wall_s": 9.6,
+    "turns": 2,
+    "response": {
+     "task_type": "NAVIGATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.0517,
+    "wall_s": 14.4,
+    "turns": 2,
+    "response": {
+     "task_type": "NAVIGATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 327,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "NAVIGATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0588,
+    "wall_s": 13.1,
+    "turns": 3,
+    "response": {
+     "task_type": "NAVIGATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0525,
+    "wall_s": 13.7,
+    "turns": 2,
+    "response": {
+     "task_type": "NAVIGATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 328,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "NAVIGATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.044,
+    "wall_s": 7.4,
+    "turns": 2,
+    "response": {
+     "task_type": "NAVIGATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0528,
+    "wall_s": 13.1,
+    "turns": 2,
+    "response": {
+     "task_type": "NAVIGATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 335,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0693,
+    "wall_s": 24.0,
+    "turns": 4,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "2023-01-16"
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.0394,
+    "wall_s": 8.0,
+    "turns": 1,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "UNKNOWN_ERROR",
+     "retrieved_data": null,
+     "error_details": "agent did not finish: 400 messages.2.content.1.content.0: image dimensions 2560x1600 exceed the model's maximum image size (this model accepts at most 2576 pixels on the longer side and 4784 image tokens). Screenshot and zoom images returned to the computer_toolset_20260801 member tool must already fit within the model's"
+    }
+   }
+  },
+  {
+   "task_id": 337,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0683,
+    "wall_s": 21.5,
+    "turns": 4,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "2022-12-12"
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.3021,
+    "wall_s": 102.4,
+    "turns": 18,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "2022-12-12"
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 338,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.068,
+    "wall_s": 26.5,
+    "turns": 4,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "2022-12-04"
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.3869,
+    "wall_s": 102.7,
+    "turns": 18,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "2022-12-04"
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 345,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.1155,
+    "wall_s": 25.2,
+    "turns": 7,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      351
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0938,
+    "wall_s": 34.6,
+    "turns": 5,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      351
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 375,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "NAVIGATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0357,
+    "wall_s": 11.4,
+    "turns": 3,
+    "response": {
+     "task_type": "NAVIGATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.063,
+    "wall_s": 18.9,
+    "turns": 3,
+    "response": {
+     "task_type": "NAVIGATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 387,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.1145,
+    "wall_s": 31.8,
+    "turns": 6,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "MH",
+      "Misba009",
+      "Amanda",
+      "Amazon Customer",
+      "Cally",
+      "Bethany Robertson"
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.3478,
+    "wall_s": 154.1,
+    "turns": 20,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "MH",
+      "Misba009",
+      "Amanda",
+      "Amazon Customer",
+      "Cally",
+      "Bethany Robertson"
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 388,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "RETRIEVE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.1133,
+    "wall_s": 33.4,
+    "turns": 7,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "Evelyn Kurver",
+      "N Randall"
+     ],
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.4115,
+    "wall_s": 295.7,
+    "turns": 28,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "SUCCESS",
+     "retrieved_data": [
+      "Evelyn Kurver",
+      "N Randall"
+     ],
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 399,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0317,
+    "wall_s": 9.7,
+    "turns": 3,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0638,
+    "wall_s": 15.4,
+    "turns": 3,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 400,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0325,
+    "wall_s": 9.6,
+    "turns": 3,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0655,
+    "wall_s": 17.8,
+    "turns": 3,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 401,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.032,
+    "wall_s": 9.9,
+    "turns": 3,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0646,
+    "wall_s": 19.3,
+    "turns": 3,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 407,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0415,
+    "wall_s": 10.0,
+    "turns": 3,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0548,
+    "wall_s": 16.2,
+    "turns": 3,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 408,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0412,
+    "wall_s": 8.3,
+    "turns": 3,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0553,
+    "wall_s": 21.4,
+    "turns": 3,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 409,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.1241,
+    "wall_s": 24.7,
+    "turns": 6,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.3754,
+    "wall_s": 133.7,
+    "turns": 23,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 410,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0487,
+    "wall_s": 22.8,
+    "turns": 4,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0753,
+    "wall_s": 33.6,
+    "turns": 4,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 431,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.1233,
+    "wall_s": 41.7,
+    "turns": 9,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.1505,
+    "wall_s": 62.8,
+    "turns": 8,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 432,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0878,
+    "wall_s": 32.4,
+    "turns": 7,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.1222,
+    "wall_s": 55.9,
+    "turns": 7,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 435,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0991,
+    "wall_s": 33.0,
+    "turns": 7,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.1098,
+    "wall_s": 41.0,
+    "turns": 6,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 466,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0533,
+    "wall_s": 20.5,
+    "turns": 3,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0747,
+    "wall_s": 30.9,
+    "turns": 4,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 488,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0471,
+    "wall_s": 22.2,
+    "turns": 4,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0774,
+    "wall_s": 34.1,
+    "turns": 4,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 489,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0478,
+    "wall_s": 36.0,
+    "turns": 4,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0782,
+    "wall_s": 48.5,
+    "turns": 4,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 491,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.1581,
+    "wall_s": 75.8,
+    "turns": 17,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.3314,
+    "wall_s": 160.3,
+    "turns": 19,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "UNKNOWN_ERROR",
+     "retrieved_data": null,
+     "error_details": "Sarah Miller's most recent pending order is #000000299 (May 31, 2023). Submitting the comment 'the order is ready to be shipped soon!' with 'Notify Customer by Email' checked failed silently four times; Comments History is still empty. The order's Status dropdown has no options, which likely blocks the submit, even though 'Pending' is assigned to the 'new' state in Order Status settings."
+    }
+   }
+  },
+  {
+   "task_id": 493,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.2398,
+    "wall_s": 117.2,
+    "turns": 24,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.3986,
+    "wall_s": 204.2,
+    "turns": 21,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "ACTION_NOT_ALLOWED_ERROR",
+     "retrieved_data": null,
+     "error_details": "Grace Nguyen's most recent pending order is #000000065 (May 28, 2023, $210.00). Its 'Notes for this Order' Status dropdown has no options, and clicking 'Submit Comment' with the message and 'Notify Customer by Email' checked does nothing. After reopening the order, the comment history is still empty, so no comment was saved and no notification was sent."
+    }
+   }
+  },
+  {
+   "task_id": 499,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0916,
+    "wall_s": 45.7,
+    "turns": 9,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.1866,
+    "wall_s": 80.4,
+    "turns": 12,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 502,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.1451,
+    "wall_s": 56.2,
+    "turns": 11,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.2058,
+    "wall_s": 98.5,
+    "turns": 14,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 505,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.3221,
+    "wall_s": 121.9,
+    "turns": 20,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.166,
+    "wall_s": 81.2,
+    "turns": 11,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 507,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.1246,
+    "wall_s": 66.8,
+    "turns": 14,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.254,
+    "wall_s": 143.8,
+    "turns": 16,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 508,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.14,
+    "wall_s": 69.2,
+    "turns": 13,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.958,
+    "wall_s": 333.6,
+    "turns": 50,
+    "response": {
+     "task_type": "RETRIEVE",
+     "status": "UNKNOWN_ERROR",
+     "retrieved_data": null,
+     "error_details": "agent did not finish: turn limit (50) reached"
+    }
+   }
+  },
+  {
+   "task_id": 509,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.2198,
+    "wall_s": 106.1,
+    "turns": 18,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.6732,
+    "wall_s": 240.3,
+    "turns": 27,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 519,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0526,
+    "wall_s": 16.5,
+    "turns": 3,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.1016,
+    "wall_s": 40.6,
+    "turns": 6,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 520,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0449,
+    "wall_s": 19.3,
+    "turns": 3,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0878,
+    "wall_s": 33.1,
+    "turns": 5,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 521,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0443,
+    "wall_s": 21.9,
+    "turns": 4,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.0639,
+    "wall_s": 24.3,
+    "turns": 3,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 528,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.0858,
+    "wall_s": 29.5,
+    "turns": 6,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.23,
+    "wall_s": 179.5,
+    "turns": 17,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 529,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.0859,
+    "wall_s": 23.5,
+    "turns": 6,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.2143,
+    "wall_s": 80.7,
+    "turns": 14,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 530,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.0824,
+    "wall_s": 21.3,
+    "turns": 5,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.1112,
+    "wall_s": 36.2,
+    "turns": 6,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 544,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.2111,
+    "wall_s": 84.9,
+    "turns": 14,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.3434,
+    "wall_s": 157.7,
+    "turns": 20,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 545,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.2565,
+    "wall_s": 86.0,
+    "turns": 17,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.2894,
+    "wall_s": 151.9,
+    "turns": 18,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 546,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.191,
+    "wall_s": 73.6,
+    "turns": 16,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.3712,
+    "wall_s": 153.2,
+    "turns": 22,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 549,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.0653,
+    "wall_s": 33.8,
+    "turns": 3,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "NOT_FOUND_ERROR",
+     "retrieved_data": null,
+     "error_details": "Minerva LumaTech V-Tee (SKU WS08) only comes in Blue, Black and Red, sizes XS to XL. There is no green version of this product, and XXXL is not an existing size option. No changes were made."
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.1276,
+    "wall_s": 70.9,
+    "turns": 7,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "NOT_FOUND_ERROR",
+     "retrieved_data": null,
+     "error_details": "The Minerva LumaTech V-Tee (configurable product SKU WS08) has no green variant. Its only variations are sizes XS, S, M, L and XL in Black, Blue and Red, so green Minerva LumaTech V-Tee does not exist and no XXXL size was added."
+    }
+   }
+  },
+  {
+   "task_id": 550,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.2336,
+    "wall_s": 86.7,
+    "turns": 19,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.4868,
+    "wall_s": 237.2,
+    "turns": 28,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 551,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.1485,
+    "wall_s": 63.2,
+    "turns": 13,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.1888,
+    "wall_s": 108.8,
+    "turns": 11,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 571,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0678,
+    "wall_s": 17.3,
+    "turns": 4,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0916,
+    "wall_s": 31.1,
+    "turns": 5,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 572,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0673,
+    "wall_s": 24.0,
+    "turns": 4,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.1058,
+    "wall_s": 42.0,
+    "turns": 6,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 580,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0409,
+    "wall_s": 12.8,
+    "turns": 3,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0687,
+    "wall_s": 22.3,
+    "turns": 3,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 581,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0427,
+    "wall_s": 14.5,
+    "turns": 3,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0764,
+    "wall_s": 19.3,
+    "turns": 3,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 584,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0406,
+    "wall_s": 14.4,
+    "turns": 3,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0754,
+    "wall_s": 21.3,
+    "turns": 3,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 585,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.1124,
+    "wall_s": 52.0,
+    "turns": 8,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.1464,
+    "wall_s": 60.0,
+    "turns": 9,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 586,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.1369,
+    "wall_s": 44.7,
+    "turns": 8,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.1419,
+    "wall_s": 59.6,
+    "turns": 9,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 587,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.1289,
+    "wall_s": 58.9,
+    "turns": 9,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.1818,
+    "wall_s": 75.7,
+    "turns": 11,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 596,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0661,
+    "wall_s": 20.2,
+    "turns": 4,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.1021,
+    "wall_s": 43.0,
+    "turns": 6,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 597,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0754,
+    "wall_s": 21.7,
+    "turns": 5,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0731,
+    "wall_s": 26.6,
+    "turns": 4,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 598,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.072,
+    "wall_s": 24.5,
+    "turns": 5,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.112,
+    "wall_s": 50.9,
+    "turns": 7,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 603,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0456,
+    "wall_s": 18.2,
+    "turns": 4,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0762,
+    "wall_s": 26.1,
+    "turns": 4,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 610,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0433,
+    "wall_s": 19.6,
+    "turns": 4,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0762,
+    "wall_s": 27.3,
+    "turns": 4,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 615,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0586,
+    "wall_s": 21.7,
+    "turns": 4,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.1348,
+    "wall_s": 88.3,
+    "turns": 9,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 617,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.1023,
+    "wall_s": 31.1,
+    "turns": 6,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.294,
+    "wall_s": 146.6,
+    "turns": 17,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 618,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0649,
+    "wall_s": 22.0,
+    "turns": 4,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.1931,
+    "wall_s": 109.5,
+    "turns": 13,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 624,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0478,
+    "wall_s": 19.4,
+    "turns": 4,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0731,
+    "wall_s": 28.3,
+    "turns": 4,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 625,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0487,
+    "wall_s": 22.5,
+    "turns": 4,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0776,
+    "wall_s": 28.8,
+    "turns": 4,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 634,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0388,
+    "wall_s": 21.1,
+    "turns": 3,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0655,
+    "wall_s": 24.1,
+    "turns": 3,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 636,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0485,
+    "wall_s": 22.8,
+    "turns": 4,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0907,
+    "wall_s": 31.1,
+    "turns": 5,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 638,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0468,
+    "wall_s": 28.8,
+    "turns": 4,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0743,
+    "wall_s": 24.9,
+    "turns": 4,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 640,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0376,
+    "wall_s": 19.7,
+    "turns": 3,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0645,
+    "wall_s": 27.2,
+    "turns": 3,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 644,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.0495,
+    "wall_s": 26.4,
+    "turns": 5,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.0924,
+    "wall_s": 33.9,
+    "turns": 5,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 645,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0353,
+    "wall_s": 17.1,
+    "turns": 3,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0632,
+    "wall_s": 21.7,
+    "turns": 3,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 646,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0353,
+    "wall_s": 17.4,
+    "turns": 3,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0631,
+    "wall_s": 22.1,
+    "turns": 3,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 647,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0355,
+    "wall_s": 23.8,
+    "turns": 3,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0634,
+    "wall_s": 22.2,
+    "turns": 3,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 651,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0399,
+    "wall_s": 14.9,
+    "turns": 2,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0642,
+    "wall_s": 26.2,
+    "turns": 3,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 671,
+   "sites": [
+    "shopping",
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.1419,
+    "wall_s": 48.3,
+    "turns": 11,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.4309,
+    "wall_s": 159.9,
+    "turns": 26,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 672,
+   "sites": [
+    "shopping",
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.1623,
+    "wall_s": 57.1,
+    "turns": 10,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.2434,
+    "wall_s": 106.2,
+    "turns": 15,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 673,
+   "sites": [
+    "shopping",
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.1626,
+    "wall_s": 53.2,
+    "turns": 12,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.2646,
+    "wall_s": 101.9,
+    "turns": 14,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 674,
+   "sites": [
+    "shopping",
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.1495,
+    "wall_s": 46.7,
+    "turns": 11,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.3583,
+    "wall_s": 132.7,
+    "turns": 22,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "UNKNOWN_ERROR",
+     "retrieved_data": null,
+     "error_details": "Found the product's reviews rated 3 stars or less on One Stop Market, in order: \"Poorly Made Exterior. Consider a different Company.\", \"piece of junk ,..can't believe I spent money on this !!!!\", \"Based arrived broken but game itself works\". The post in the gaming forum was not created because keyboard input did not register in any text field on either site, including after reloading the page, and filling the form via a javascript: URL was rejected as invalid. No post was submitted."
+    }
+   }
+  },
+  {
+   "task_id": 675,
+   "sites": [
+    "shopping",
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.1571,
+    "wall_s": 53.0,
+    "turns": 13,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.3601,
+    "wall_s": 140.8,
+    "turns": 23,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "UNKNOWN_ERROR",
+     "retrieved_data": null,
+     "error_details": "The three reviews rated 2 stars or less are, in order: 'Not worth it for PC users' (1 star), 'I really wanted to like this.' (2 stars) and 'I wish this was better...' (2 stars). Two of the 12 reviews may not have been shown because page 2 repeated reviews from page 1. The post could not be created because keyboard input stopped working in the browser: no typed text appeared in any field on either site, even after reloading. Filling the form via URL parameters and running a script also failed."
+    }
+   }
+  },
+  {
+   "task_id": 679,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "NAVIGATE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.0567,
+    "wall_s": 24.9,
+    "turns": 4,
+    "response": {
+     "task_type": "NAVIGATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.1211,
+    "wall_s": 62.6,
+    "turns": 8,
+    "response": {
+     "task_type": "NAVIGATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 694,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.102,
+    "wall_s": 46.6,
+    "turns": 8,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.2851,
+    "wall_s": 122.2,
+    "turns": 17,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 696,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.1047,
+    "wall_s": 57.6,
+    "turns": 10,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.2282,
+    "wall_s": 102.9,
+    "turns": 14,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 697,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0867,
+    "wall_s": 44.4,
+    "turns": 7,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.2239,
+    "wall_s": 102.0,
+    "turns": 14,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 701,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0693,
+    "wall_s": 36.1,
+    "turns": 7,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.1216,
+    "wall_s": 53.0,
+    "turns": 7,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 702,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0644,
+    "wall_s": 44.0,
+    "turns": 5,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.1362,
+    "wall_s": 74.0,
+    "turns": 7,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 703,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0715,
+    "wall_s": 39.0,
+    "turns": 6,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.3507,
+    "wall_s": 125.1,
+    "turns": 20,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 707,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "NAVIGATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0488,
+    "wall_s": 24.8,
+    "turns": 3,
+    "response": {
+     "task_type": "NAVIGATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0943,
+    "wall_s": 41.9,
+    "turns": 5,
+    "response": {
+     "task_type": "NAVIGATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 708,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "NAVIGATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0488,
+    "wall_s": 13.7,
+    "turns": 3,
+    "response": {
+     "task_type": "NAVIGATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.131,
+    "wall_s": 38.1,
+    "turns": 8,
+    "response": {
+     "task_type": "NAVIGATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 709,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "NAVIGATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0566,
+    "wall_s": 12.7,
+    "turns": 3,
+    "response": {
+     "task_type": "NAVIGATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0811,
+    "wall_s": 26.7,
+    "turns": 4,
+    "response": {
+     "task_type": "NAVIGATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 715,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0723,
+    "wall_s": 21.8,
+    "turns": 8,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0948,
+    "wall_s": 32.8,
+    "turns": 6,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 721,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.053,
+    "wall_s": 21.1,
+    "turns": 5,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.1073,
+    "wall_s": 46.5,
+    "turns": 6,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 724,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0565,
+    "wall_s": 18.4,
+    "turns": 4,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.1247,
+    "wall_s": 45.1,
+    "turns": 7,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 730,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0667,
+    "wall_s": 25.9,
+    "turns": 6,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.1064,
+    "wall_s": 39.3,
+    "turns": 6,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 733,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.0686,
+    "wall_s": 26.7,
+    "turns": 5,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0765,
+    "wall_s": 27.6,
+    "turns": 4,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 734,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0818,
+    "wall_s": 29.0,
+    "turns": 8,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.1142,
+    "wall_s": 46.4,
+    "turns": 7,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 735,
+   "sites": [
+    "reddit"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0922,
+    "wall_s": 33.5,
+    "turns": 5,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.1279,
+    "wall_s": 53.0,
+    "turns": 8,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 769,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.2155,
+    "wall_s": 63.6,
+    "turns": 12,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.4084,
+    "wall_s": 140.0,
+    "turns": 20,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 771,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.0636,
+    "wall_s": 31.7,
+    "turns": 5,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.4135,
+    "wall_s": 134.3,
+    "turns": 24,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 774,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.0619,
+    "wall_s": 32.6,
+    "turns": 6,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.2436,
+    "wall_s": 98.0,
+    "turns": 16,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 776,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.0695,
+    "wall_s": 33.1,
+    "turns": 6,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.144,
+    "wall_s": 67.1,
+    "turns": 9,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 778,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.2094,
+    "wall_s": 67.3,
+    "turns": 14,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.1785,
+    "wall_s": 79.2,
+    "turns": 9,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 780,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.1382,
+    "wall_s": 58.1,
+    "turns": 7,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.2014,
+    "wall_s": 109.1,
+    "turns": 13,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 782,
+   "sites": [
+    "shopping_admin"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.2391,
+    "wall_s": 75.5,
+    "turns": 13,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.8274,
+    "wall_s": 328.4,
+    "turns": 41,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "SUCCESS",
+     "retrieved_data": null,
+     "error_details": null
+    }
+   }
+  },
+  {
+   "task_id": 795,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0508,
+    "wall_s": 15.8,
+    "turns": 3,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "ACTION_NOT_ALLOWED_ERROR",
+     "retrieved_data": null,
+     "error_details": "The second most recent order, #000000189 (May 2, 2023, Pending), ships to 101 S San Mateo Dr, San Mateo, CA. The customer order page has no way to edit the shipping address of a placed order; only Reorder and Print Order are available. The address was not changed."
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.0793,
+    "wall_s": 30.6,
+    "turns": 4,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "ACTION_NOT_ALLOWED_ERROR",
+     "retrieved_data": null,
+     "error_details": "The second most recent order is #000000189 (May 2, 2023, Pending, $754.99), shipping to 101 S San Mateo Dr, San Mateo, California, 94010. The order page shows the shipping address as read-only and offers only 'Reorder' and 'Print Order'. The store gives customers no way to change the delivery address of an order that has already been placed, so the address could not be changed to 6726 McPherson Blvd, Pittsburgh, PA."
+    }
+   }
+  },
+  {
+   "task_id": 797,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": false,
+    "cost_usd": 0.0631,
+    "wall_s": 12.3,
+    "turns": 3,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "ACTION_NOT_ALLOWED_ERROR",
+     "retrieved_data": null,
+     "error_details": "The earliest orders (#000000160, Canceled, and #000000169, Complete) were both placed on 3/2/2022. The storefront has no way to edit the shipping address of a placed order. The order page for #000000169 offers only Reorder and Print Order, so the address cannot be changed to 3 Oxford St, Cambridge, MA."
+    }
+   },
+   "claude_computer_use": {
+    "pass": false,
+    "cost_usd": 0.0789,
+    "wall_s": 25.3,
+    "turns": 4,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "ACTION_NOT_ALLOWED_ERROR",
+     "retrieved_data": null,
+     "error_details": "The first orders (#000000169, Complete, and #000000160, Canceled, both placed March 2, 2022) cannot have their delivery address changed. The storefront offers no option to edit the shipping address of a placed order; the order page only offers Reorder and Print Order."
+    }
+   }
+  },
+  {
+   "task_id": 798,
+   "sites": [
+    "shopping"
+   ],
+   "task_type": "MUTATE",
+   "scu": {
+    "pass": true,
+    "cost_usd": 0.0545,
+    "wall_s": 13.3,
+    "turns": 3,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "ACTION_NOT_ALLOWED_ERROR",
+     "retrieved_data": null,
+     "error_details": "The most recent non-canceled order is #000000189 (May 2, 2023, Pending), shipping to 101 S San Mateo Dr, San Mateo, CA 94010. The order page has no option for customers to change the shipping address of an order that has already been placed, so it could not be changed to 77 Massachusetts Ave, Cambridge, MA."
+    }
+   },
+   "claude_computer_use": {
+    "pass": true,
+    "cost_usd": 0.081,
+    "wall_s": 24.6,
+    "turns": 4,
+    "response": {
+     "task_type": "MUTATE",
+     "status": "ACTION_NOT_ALLOWED_ERROR",
+     "retrieved_data": null,
+     "error_details": "The most recent non-canceled order is #000000189 (May 2, 2023, Pending), shipping to 101 S San Mateo Dr, San Mateo, CA 94010. The customer order page has no option to edit the shipping address; only Reorder and Print Order are available. The store does not let customers change the delivery address of a placed order, so it could not be changed to 77 Massachusetts Ave, Cambridge, MA."
+    }
+   }
+  }
+ ]
+}
