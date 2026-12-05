@@ -48,6 +48,8 @@ export type Action =
   | { kind: "scroll"; direction: "up" | "down" }
   /** Read the page's full text (or only the parts matching a query). Changes nothing on the page. */
   | { kind: "read"; query?: string }
+  /** Run JavaScript in the page and return its JSON-serialised result. */
+  | { kind: "js"; code: string }
   | { kind: "key"; key: string }
   | { kind: "done"; result: string }
   | { kind: "fail"; reason: string };

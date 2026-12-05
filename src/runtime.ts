@@ -264,7 +264,7 @@ export class Runtime {
           results.push("ok");
           continue;
         }
-        if (a.kind === "read") {
+        if (a.kind === "read" || a.kind === "js") {
           // Perception on demand: returns text, changes nothing, never compiled into a habit.
           const res = await this.sub.act(a);
           m.history.push(describe(a));
@@ -312,7 +312,10 @@ export class Runtime {
       }
       if (terminal) return { terminal, steps, finalObs: obs };
 
-      const text = this.opts.deltas === false ? renderFull(obs) : renderDelta(seen, obs);
+      let text = this.opts.deltas === false ? renderFull(obs) : renderDelta(seen, obs);
+      const left = maxTurns - turn - 1;
+      if (left === 2)
+        text += "\n\nBUDGET: 2 turns left. Deliver now: call done with the best answer you have verified on the pages you saw (say plainly what you could not verify), or fail. No more browsing.";
       seen = obs;
       m.perceive(text, obs);
       policy.feedback(results, text, obs);
@@ -363,6 +366,8 @@ function describe(a: Action): string {
       return `scroll ${a.direction}`;
     case "read":
       return a.query ? `read(${JSON.stringify(a.query)})` : "read";
+    case "js":
+      return `js(${JSON.stringify(a.code.slice(0, 120))})`;
     case "key":
       return `key ${a.key}`;
     case "done":

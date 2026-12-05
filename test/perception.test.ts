@@ -39,3 +39,10 @@ test("read_page returns text beyond the snapshot window, and query matches", asy
   assert.ok(hit.length < all.length);
   assert.match(await sub.read("zzzz-nothing"), /No text on this page matches/);
 });
+
+test("run_js returns JSON from page code, reports errors, and caps output", async () => {
+  assert.equal(await sub.runJs("return document.querySelectorAll('svg use').length"), "5");
+  assert.match(await sub.runJs("return [...document.querySelectorAll('a')].map(a => a.textContent)"), /Spinach Lasagna/);
+  assert.match(await sub.runJs("throw new Error('boom')"), /^error: boom/);
+  assert.match(await sub.runJs("return 'x'.repeat(20000)"), /truncated/);
+});

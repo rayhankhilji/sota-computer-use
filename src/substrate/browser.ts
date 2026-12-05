@@ -160,6 +160,21 @@ export class BrowserSubstrate {
     }
   }
 
+  /** Evaluate `code` (a function body; `return` a value) in the page; JSON result, capped. */
+  async runJs(code: string): Promise<string> {
+    const MAX = 12000;
+    const out = await this.page.evaluate(async (src) => {
+      try {
+        const fn = new Function(`return (async () => { ${src} })()`) as () => Promise<unknown>;
+        const v = await fn();
+        return v === undefined ? "undefined" : typeof v === "string" ? v : JSON.stringify(v, null, 1);
+      } catch (e) {
+        return `error: ${e instanceof Error ? e.message : String(e)}`;
+      }
+    }, code);
+    return out.length > MAX ? out.slice(0, MAX) + `\n[... truncated, ${out.length - MAX} more characters: return less, e.g. filter or slice]` : out;
+  }
+
   /** The page's full text, or the parts matching `query`. */
   async read(query?: string): Promise<string> {
     return this.page.evaluate(readPageInPage, query?.trim() || null);
@@ -222,6 +237,10 @@ export class BrowserSubstrate {
           break;
         case "read":
           return { ok: true, settleMs: 0, output: await this.read(action.query) };
+        case "js": {
+          const output = await this.runJs(action.code);
+          return { ok: true, settleMs: await this.settle(), output };
+        }
         case "done":
         case "fail":
           return { ok: true, settleMs: 0 };

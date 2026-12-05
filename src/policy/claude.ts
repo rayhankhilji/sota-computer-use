@@ -41,6 +41,8 @@ Act only through the tools, addressing elements by their [id].
 - "Latest", "most recent", "newest": sort by date where the site allows, and check the dates you see rather than trusting order.
 - Before done, leave the page that shows the answer open and the answer on screen (read_page with a query scrolls the passage into view): the run is reviewed from screenshots.
 - When the goal is achieved, call done with the answer the user asked for (or a one-line confirmation). If it is impossible, call fail.
+- For precise data (lists, tables, attributes, counts, dates), run_js with selectors is often one step where scrolling and reading would take many. Combine discovery and extraction in one call.
+- Evidence: verify the outcome after actions (did the filter apply, did the page change?). Check final claims against what you observed: filters, dates, identities, counts. Never fill a value from memory. If something is blocked or not found, say so plainly.
 - Be brief. Do not narrate.`;
 
 const idField = z.string().describe('Element id, e.g. "12" for [12]');
@@ -54,6 +56,7 @@ const Schemas = {
   select_option: z.object({ id: idField, option: z.string().describe("Visible option label") }),
   navigate: z.object({ url: z.string() }),
   scroll: z.object({ direction: z.enum(["up", "down"]) }),
+  run_js: z.object({ code: z.string() }),
   read_page: z.object({ query: z.string().describe("Words to look for, or empty for the whole page") }),
   press_key: z.object({ key: z.string() }),
   done: z.object({ result: z.string().describe("The answer or a one-line confirmation") }),
@@ -82,6 +85,12 @@ const TOOLS: Anthropic.Beta.BetaTool[] = (
     ],
     ["navigate", 'Go to a URL, or "back" to go back in history.', { url: { type: "string" } }, ["url"]],
     ["scroll", "Scroll the page by most of a screen.", { direction: { type: "string", enum: ["up", "down"] } }, ["direction"]],
+    [
+      "run_js",
+      "Run JavaScript in the current page and get the returned value as JSON (max 12000 chars). The code is an async function body: use `return`. Use it for exact extraction (querySelectorAll, attributes, tables, sorting/filtering), or for controls the other tools can't operate. Return only what you need.",
+      { code: { type: "string" } },
+      ["code"],
+    ],
     [
       "read_page",
       "Read the current page's text: all of it (query empty), or only the parts matching the query words, with context. Use it to read content instead of scrolling.",
@@ -115,6 +124,8 @@ function toAction(name: ToolName, input: unknown): Action {
       return { kind: "navigate", url: Schemas.navigate.parse(input).url };
     case "scroll":
       return { kind: "scroll", direction: Schemas.scroll.parse(input).direction };
+    case "run_js":
+      return { kind: "js", code: Schemas.run_js.parse(input).code };
     case "read_page":
       return { kind: "read", query: Schemas.read_page.parse(input).query || undefined };
     case "press_key":
