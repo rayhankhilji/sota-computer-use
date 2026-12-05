@@ -1,0 +1,368 @@
+{
+  "config": {
+    "run": "wv-main",
+    "per-site": "5",
+    "concurrency": "4",
+    "agents": "scu,claude-computer-use,browser-use",
+    "model": "claude-opus-5-5",
+    "judge-model": "claude-opus-5-5",
+    "effort": "medium",
+    "max-turns": "30",
+    "deadline-min": "8",
+    "seed": "42",
+    "rejudge": false,
+    "taskIds": [
+      "Allrecipes--36",
+      "Allrecipes--8",
+      "Allrecipes--26",
+      "Allrecipes--40",
+      "Allrecipes--1",
+      "Apple--25",
+      "Apple--35",
+      "Apple--38",
+      "Apple--15",
+      "Apple--17",
+      "ArXiv--6",
+      "ArXiv--10",
+      "ArXiv--19",
+      "ArXiv--27",
+      "ArXiv--35",
+      "BBC News--1",
+      "BBC News--32",
+      "BBC News--34",
+      "BBC News--31",
+      "BBC News--17",
+      "Cambridge Dictionary--30",
+      "Cambridge Dictionary--6",
+      "Cambridge Dictionary--4",
+      "Cambridge Dictionary--41",
+      "Cambridge Dictionary--11",
+      "Coursera--40",
+      "Coursera--37",
+      "Coursera--5",
+      "Coursera--27",
+      "Coursera--0",
+      "ESPN--42",
+      "ESPN--12",
+      "ESPN--7",
+      "ESPN--28",
+      "ESPN--0",
+      "GitHub--1",
+      "GitHub--33",
+      "GitHub--15",
+      "GitHub--10",
+      "GitHub--36",
+      "Google Flights--40",
+      "Google Map--32",
+      "Google Map--40",
+      "Google Map--21",
+      "Google Map--0",
+      "Google Map--29",
+      "Google Search--34",
+      "Google Search--0",
+      "Google Search--41",
+      "Google Search--35",
+      "Google Search--14",
+      "Huggingface--14",
+      "Huggingface--28",
+      "Huggingface--1",
+      "Huggingface--31",
+      "Huggingface--37",
+      "Wolfram Alpha--20",
+      "Wolfram Alpha--4",
+      "Wolfram Alpha--36",
+      "Wolfram Alpha--7",
+      "Wolfram Alpha--27"
+    ],
+    "datasetStats": {
+      "total": 643,
+      "removedByPatch": 53,
+      "rewritten": 68,
+      "blockedSite": 78,
+      "dated": 45,
+      "eligible": 467
+    },
+    "startedAt": "2026-12-05T15:10:00.366Z"
+  },
+  "tasks": [
+    "Allrecipes--1",
+    "Allrecipes--26",
+    "Allrecipes--36",
+    "Allrecipes--40",
+    "Allrecipes--8",
+    "Apple--15",
+    "Apple--17",
+    "Apple--25",
+    "Apple--35",
+    "Apple--38",
+    "ArXiv--10",
+    "ArXiv--19",
+    "ArXiv--27",
+    "ArXiv--35",
+    "ArXiv--6",
+    "BBC News--1",
+    "BBC News--17",
+    "BBC News--31",
+    "BBC News--32",
+    "BBC News--34",
+    "Cambridge Dictionary--11",
+    "Cambridge Dictionary--30",
+    "Cambridge Dictionary--4",
+    "Cambridge Dictionary--41",
+    "Cambridge Dictionary--6",
+    "Coursera--0",
+    "Coursera--27",
+    "Coursera--37",
+    "Coursera--40",
+    "Coursera--5",
+    "ESPN--0",
+    "ESPN--12",
+    "ESPN--28",
+    "ESPN--42",
+    "ESPN--7",
+    "GitHub--1",
+    "GitHub--10",
+    "GitHub--15",
+    "GitHub--33",
+    "GitHub--36",
+    "Google Flights--40",
+    "Google Map--0",
+    "Google Map--21",
+    "Google Map--29",
+    "Google Map--32",
+    "Google Map--40",
+    "Google Search--0",
+    "Google Search--14",
+    "Google Search--34",
+    "Google Search--35",
+    "Google Search--41",
+    "Huggingface--1",
+    "Huggingface--14",
+    "Huggingface--28",
+    "Huggingface--31",
+    "Huggingface--37",
+    "Wolfram Alpha--20",
+    "Wolfram Alpha--27",
+    "Wolfram Alpha--36",
+    "Wolfram Alpha--4",
+    "Wolfram Alpha--7"
+  ],
+  "summary": [
+    {
+      "agent": "scu",
+      "n": 61,
+      "passed": 43,
+      "successRate": 0.7049180327868853,
+      "ci95": [
+        0.5811036064161055,
+        0.8044513459601468
+      ],
+      "costTotal": 5.134278400000001,
+      "costMean": 0.08416849836065576,
+      "costMedian": 0.062573,
+      "costPerSuccess": 0.11940182325581399,
+      "wallMean": 35277.89446178687,
+      "wallMedian": 27229.372980999993,
+      "turnsMean": 6.590163934426229,
+      "actionsMean": 7.721311475409836,
+      "inputTokensMean": 67860.19672131147,
+      "outputTokensMean": 1131.672131147541,
+      "noAnswer": 13,
+      "harnessErrors": 2
+    },
+    {
+      "agent": "browser-use",
+      "n": 61,
+      "passed": 57,
+      "successRate": 0.9344262295081968,
+      "ci95": [
+        0.8431697859953278,
+        0.9742067130423271
+      ],
+      "costTotal": 3.9404565999999996,
+      "costMean": 0.06459764918032786,
+      "costMedian": 0.05445,
+      "costPerSuccess": 0.06913081754385965,
+      "wallMean": 39581.296602065566,
+      "wallMedian": 26480.852311000053,
+      "turnsMean": 5.672131147540983,
+      "actionsMean": 4.918032786885246,
+      "inputTokensMean": 44928.311475409835,
+      "outputTokensMean": 1414.7868852459017,
+      "noAnswer": 0,
+      "harnessErrors": 0
+    },
+    {
+      "agent": "claude-computer-use",
+      "n": 61,
+      "passed": 50,
+      "successRate": 0.819672131147541,
+      "ci95": [
+        0.7052560663212193,
+        0.8962096593857343
+      ],
+      "costTotal": 7.735712399999999,
+      "costMean": 0.12681495737704915,
+      "costMedian": 0.0854718,
+      "costPerSuccess": 0.15471424799999997,
+      "wallMean": 50369.09395914755,
+      "wallMedian": 39099.70858600037,
+      "turnsMean": 7.032786885245901,
+      "actionsMean": 19.229508196721312,
+      "inputTokensMean": 104289.27868852459,
+      "outputTokensMean": 1307.049180327869,
+      "noAnswer": 2,
+      "harnessErrors": 0
+    }
+  ],
+  "walled": [
+    "Allrecipes--1",
+    "Allrecipes--26",
+    "Allrecipes--36",
+    "Allrecipes--40",
+    "Allrecipes--8",
+    "Cambridge Dictionary--11",
+    "Cambridge Dictionary--30",
+    "Cambridge Dictionary--4",
+    "Cambridge Dictionary--41",
+    "Cambridge Dictionary--6",
+    "Google Map--40",
+    "Google Search--0",
+    "Google Search--14",
+    "Google Search--34",
+    "Google Search--41"
+  ],
+  "cleanSummary": [
+    {
+      "agent": "scu",
+      "n": 46,
+      "passed": 38,
+      "successRate": 0.8260869565217391,
+      "ci95": [
+        0.6927636765607748,
+        0.9091431643111074
+      ]
+    },
+    {
+      "agent": "browser-use",
+      "n": 46,
+      "passed": 45,
+      "successRate": 0.9782608695652174,
+      "ci95": [
+        0.8866444550566697,
+        0.9961522448887572
+      ]
+    },
+    {
+      "agent": "claude-computer-use",
+      "n": 46,
+      "passed": 43,
+      "successRate": 0.9347826086956522,
+      "ci95": [
+        0.8249699089621865,
+        0.9775725455336564
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "other": "browser-use",
+      "onlyScu": 0,
+      "onlyOther": 14,
+      "p": 0.0001220703125,
+      "bothPassed": 43,
+      "speedupGeo": 0.8720742293028189,
+      "costRatioGeo": 0.5641100961097336
+    },
+    {
+      "other": "claude-computer-use",
+      "onlyScu": 4,
+      "onlyOther": 11,
+      "p": 0.11846923828125,
+      "bothPassed": 39,
+      "speedupGeo": 1.3048210625319925,
+      "costRatioGeo": 1.4316819339132
+    }
+  ],
+  "bySite": [
+    {
+      "site": "Allrecipes",
+      "scu": "2/5",
+      "browser-use": "5/5",
+      "claude-computer-use": "3/5"
+    },
+    {
+      "site": "Apple",
+      "scu": "3/5",
+      "browser-use": "5/5",
+      "claude-computer-use": "4/5"
+    },
+    {
+      "site": "ArXiv",
+      "scu": "5/5",
+      "browser-use": "5/5",
+      "claude-computer-use": "5/5"
+    },
+    {
+      "site": "BBC News",
+      "scu": "4/5",
+      "browser-use": "5/5",
+      "claude-computer-use": "5/5"
+    },
+    {
+      "site": "Cambridge Dictionary",
+      "scu": "1/5",
+      "browser-use": "3/5",
+      "claude-computer-use": "0/5"
+    },
+    {
+      "site": "Coursera",
+      "scu": "5/5",
+      "browser-use": "5/5",
+      "claude-computer-use": "5/5"
+    },
+    {
+      "site": "ESPN",
+      "scu": "4/5",
+      "browser-use": "5/5",
+      "claude-computer-use": "4/5"
+    },
+    {
+      "site": "GitHub",
+      "scu": "5/5",
+      "browser-use": "5/5",
+      "claude-computer-use": "5/5"
+    },
+    {
+      "site": "Google Flights",
+      "scu": "1/1",
+      "browser-use": "1/1",
+      "claude-computer-use": "1/1"
+    },
+    {
+      "site": "Google Map",
+      "scu": "3/5",
+      "browser-use": "5/5",
+      "claude-computer-use": "5/5"
+    },
+    {
+      "site": "Google Search",
+      "scu": "3/5",
+      "browser-use": "4/5",
+      "claude-computer-use": "4/5"
+    },
+    {
+      "site": "Huggingface",
+      "scu": "4/5",
+      "browser-use": "4/5",
+      "claude-computer-use": "4/5"
+    },
+    {
+      "site": "Wolfram Alpha",
+      "scu": "3/5",
+      "browser-use": "5/5",
+      "claude-computer-use": "5/5"
+    }
+  ],
+  "judgeCost": 5.866615999999997
+}

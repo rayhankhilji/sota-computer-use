@@ -56,3 +56,6 @@ export const today = () =>
 /** Appended to every agent's task text, identically, so none of them stops to ask a human. */
 export const AUTONOMY =
   "You are working autonomously: nobody can answer questions or solve CAPTCHAs for you, so don't ask. Finish the task and give your final answer.";
+
+export const USER_AGENT =
+  "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36";

@@ -34,6 +34,8 @@ export interface BrowserOptions {
   viewport?: { width: number; height: number };
   settle?: Partial<SettleOptions>;
   userAgent?: string;
+  /** Attach to an already running Chromium (DevTools endpoint) instead of launching one. */
+  cdpUrl?: string;
 }
 
 /** Request types that mean "the page is still loading something that matters". */
@@ -43,7 +45,7 @@ const LONG_LIVED_MS = 3000;
 
 export class BrowserSubstrate {
   private browser!: Browser;
-  private context!: BrowserContext;
+  context!: BrowserContext;
   page!: Page;
   private inflight = new Map<object, number>();
   private lastNetworkActivity = 0;
@@ -56,7 +58,9 @@ export class BrowserSubstrate {
   }
 
   async launch(): Promise<void> {
-    this.browser = await chromium.launch({ headless: this.opts.headless ?? true });
+    this.browser = this.opts.cdpUrl
+      ? await chromium.connectOverCDP(this.opts.cdpUrl)
+      : await chromium.launch({ headless: this.opts.headless ?? true });
     this.context = await this.browser.newContext({
       viewport: this.opts.viewport ?? { width: 1280, height: 800 },
       userAgent: this.opts.userAgent,

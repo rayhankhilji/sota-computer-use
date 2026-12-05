@@ -5,28 +5,15 @@
  * when it chooses to).
  */
 import { spawn } from "node:child_process";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
-import { createServer } from "node:net";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { chromium, type Browser } from "playwright";
 import { emptyUsage, costUSD, type Usage } from "../../src/types.js";
-import { AUTONOMY, Shots, today, type AgentResult, type EvalAgent, type EvalContext, type EvalTask } from "./common.js";
-import { USER_AGENT } from "./scu.js";
+import { BrowserEnv } from "./browser-env.js";
+import { AUTONOMY, today, type AgentResult, type EvalAgent, type EvalContext, type EvalTask } from "./common.js";
 
 const PYTHON = process.env.BROWSER_USE_PYTHON ?? "/home/user/bu-venv/bin/python";
-const CHROME = process.env.CHROME_PATH ?? "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome";
 const SCRIPT = new URL("./browser_use_agent.py", import.meta.url).pathname;
-const SHOT_EVERY_MS = 3000;
 
-const freePort = () =>
-  new Promise<number>((res) => {
-    const s = createServer();
-    s.listen(0, () => {
-      const p = (s.address() as { port: number }).port;
-      s.close(() => res(p));
-    });
-  });
 
 export class BrowserUseAgent implements EvalAgent {
   readonly name = "browser-use";
@@ -34,45 +21,11 @@ export class BrowserUseAgent implements EvalAgent {
   async run(task: EvalTask, ctx: EvalContext): Promise<AgentResult> {
     const t0 = performance.now();
     await mkdir(ctx.outDir, { recursive: true });
-    const shots = new Shots(ctx.outDir);
-    const port = await freePort();
-    const profile = await mkdtemp(join(tmpdir(), "bu-profile-"));
-    const chrome = spawn(
-      CHROME,
-      [
-        "--headless=new",
-        `--remote-debugging-port=${port}`,
-        `--user-data-dir=${profile}`,
-        "--window-size=1280,800",
-        `--user-agent=${USER_AGENT}`,
-        "--no-first-run",
-        "--no-default-browser-check",
-        "about:blank",
-      ],
-      { stdio: "ignore" },
-    );
-    let watcher: Browser | undefined;
-    let timer: NodeJS.Timeout | undefined;
+    const env = new BrowserEnv(ctx.outDir);
     let error: string | undefined;
     let out: Record<string, unknown> = {};
     try {
-      // Wait for the CDP endpoint, then attach a screenshot recorder.
-      for (let i = 0; i < 50 && !watcher; i++) {
-        watcher = await chromium.connectOverCDP(`http://127.0.0.1:${port}`).catch(() => undefined);
-        if (!watcher) await new Promise((r) => setTimeout(r, 200));
-      }
-      if (!watcher) throw new Error("infra: chromium did not start");
-      const snap = async () => {
-        try {
-          const pages = watcher!.contexts().flatMap((c) => c.pages()).filter((p) => !p.url().startsWith("about:"));
-          const p = pages[pages.length - 1];
-          if (p) await shots.save(await p.screenshot({ type: "jpeg", quality: 60, timeout: 5000 }));
-        } catch {
-          // page mid-navigation or closed; the next tick retries
-        }
-      };
-      timer = setInterval(() => void snap(), SHOT_EVERY_MS);
-
+      await env.start();
       const spec = join(ctx.outDir, "spec.json");
       const outFile = join(ctx.outDir, "browser_use_out.json");
       await writeFile(
@@ -80,7 +33,7 @@ export class BrowserUseAgent implements EvalAgent {
         JSON.stringify({
           task: `${task.question}\n${AUTONOMY}`,
           start_url: task.startUrl,
-          cdp_url: `http://127.0.0.1:${port}`,
+          cdp_url: env.cdpUrl,
           model: ctx.model,
           reasoning: ctx.effort === "low" || ctx.effort === "medium" || ctx.effort === "high" ? ctx.effort : "high",
           max_steps: ctx.maxTurns,
@@ -102,17 +55,13 @@ export class BrowserUseAgent implements EvalAgent {
           resolve();
         });
       });
-      clearInterval(timer);
-      await snap();
+      await env.stop(); // final frame for the judge
       out = JSON.parse(await readFile(outFile, "utf8").catch(() => "{}"));
       if (out.error) error = String(out.error);
     } catch (e) {
       error = e instanceof Error ? e.message : String(e);
     } finally {
-      if (timer) clearInterval(timer);
-      await watcher?.close().catch(() => {});
-      chrome.kill("SIGKILL");
-      await rm(profile, { recursive: true, force: true }).catch(() => {});
+      await env.stop();
     }
     const u = (out.usage ?? {}) as Record<string, number>;
     // Anthropic reports input excluding cache reads/writes; Pydantic AI's 'input' may include them, so subtract.
@@ -137,7 +86,7 @@ export class BrowserUseAgent implements EvalAgent {
       usage,
       costUSD: costUSD(usage),
       wallMs: performance.now() - t0,
-      screenshots: shots.n,
+      screenshots: env.shots.n,
       error: answer ? undefined : (error ?? String(out.status ?? "no answer")),
     };
   }

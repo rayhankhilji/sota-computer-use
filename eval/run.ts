@@ -99,8 +99,15 @@ async function main() {
         try {
           // Infrastructure failures (the browser never started) are retried, not scored.
           for (let attempt = 0; attempt < 3; attempt++) {
-            result = { ...(await AGENTS[agent]!().run(task, ctx)), task };
-            if (!result.error?.startsWith("infra:")) break;
+            try {
+              result = { ...(await AGENTS[agent]!().run(task, ctx)), task };
+            } catch (e) {
+              if (attempt === 2 || !String(e instanceof Error ? e.message : e).startsWith("infra:")) throw e;
+              result = undefined;
+            }
+            if (result && !result.error?.startsWith("infra:")) break;
+            await rm(outDir, { recursive: true, force: true });
+            await mkdir(outDir, { recursive: true });
             await new Promise((r) => setTimeout(r, 5000));
           }
           if (result!.error?.startsWith("infra:")) throw new Error(result!.error);

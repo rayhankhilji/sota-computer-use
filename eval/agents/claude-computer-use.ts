@@ -13,8 +13,8 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { chromium, type Page } from "playwright";
 import { addUsage, costUSD, emptyUsage, type Usage } from "../../src/types.js";
-import { USER_AGENT } from "./scu.js";
-import { AUTONOMY, Shots, today, type AgentResult, type EvalAgent, type EvalContext, type EvalTask } from "./common.js";
+import { BrowserEnv } from "./browser-env.js";
+import { AUTONOMY, USER_AGENT, today, type AgentResult, type EvalAgent, type EvalContext, type EvalTask } from "./common.js";
 
 const W = 1280;
 const H = 800;
@@ -53,10 +53,12 @@ export class ClaudeComputerUseAgent implements EvalAgent {
 
   async run(task: EvalTask, ctx: EvalContext): Promise<AgentResult> {
     const t0 = performance.now();
-    const shots = new Shots(ctx.outDir);
+    const env = new BrowserEnv(ctx.outDir);
+    await env.start();
     const client = new Anthropic();
-    const browser = await chromium.launch();
+    const browser = await chromium.connectOverCDP(env.cdpUrl);
     const context = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2, userAgent: USER_AGENT, locale: "en-US" });
+    env.track(context);
     let page: Page = await context.newPage();
     context.on("page", (p) => (page = p));
     page.on("dialog", (d) => void d.dismiss().catch(() => {}));
@@ -73,7 +75,6 @@ export class ClaudeComputerUseAgent implements EvalAgent {
       if (dirty) await new Promise((r) => setTimeout(r, SCREENSHOT_DELAY_MS));
       dirty = false;
       const img = await page.screenshot({ type: "jpeg", quality: 75, scale: "css", timeout: 15000 });
-      await shots.save(img);
       return { type: "image", source: { type: "base64", media_type: "image/jpeg", data: img.toString("base64") } };
     };
     const clamp = (c: unknown): [number, number] => {
@@ -235,11 +236,12 @@ export class ClaudeComputerUseAgent implements EvalAgent {
         messages.push({ role: "user", content: results });
       }
       if (answer === null && !error) error = `turn limit (${ctx.maxTurns}) reached`;
-      await shots.save(await page.screenshot({ type: "jpeg", quality: 60, scale: "css" })).catch(() => {});
+      await env.stop(); // final frame for the judge
     } catch (e) {
       error = e instanceof Error ? e.message.split("\n")[0] : String(e);
     } finally {
-      await browser.close();
+      await env.stop();
+      await browser.close().catch(() => {});
     }
     return {
       taskId: task.id,
@@ -251,7 +253,7 @@ export class ClaudeComputerUseAgent implements EvalAgent {
       usage,
       costUSD: costUSD(usage),
       wallMs: performance.now() - t0,
-      screenshots: shots.n,
+      screenshots: env.shots.n,
       error,
     };
   }
