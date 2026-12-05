@@ -1,0 +1,5 @@
+node_modules/
+.skills/
+.runs/
+*.log
+.DS_Store

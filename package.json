@@ -1,0 +1,35 @@
+{
+  "name": "sota-computer-use",
+  "version": "0.1.0",
+  "description": "Computer use that perceives only surprise, compiles habits, and never sleeps.",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "bench": "tsx bench/run.ts",
+    "scu": "tsx src/cli.ts",
+    "fixture": "tsx bench/fixture-server.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rayhankhilji/sota-computer-use.git"
+  },
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/rayhankhilji/sota-computer-use/issues"
+  },
+  "homepage": "https://github.com/rayhankhilji/sota-computer-use#readme",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "zod": "^4.6.7",
+    "playwright": "^1.63.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}

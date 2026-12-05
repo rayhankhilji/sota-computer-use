@@ -1,0 +1,127 @@
+/**
+ * Core vocabulary shared by every layer.
+ *
+ * The system is organised around one loop: predict, act cheaply, and only pay
+ * for intelligence when a prediction fails. These types are the currency that
+ * moves between the substrate (the computer), perception (what we tell the
+ * model), the policy (the model), and the compiler (habits).
+ */
+
+/** One interactive element, as the agent sees it. `id` is stable for the lifetime of a page. */
+export interface ElementInfo {
+  id: string;
+  role: string;
+  name: string;
+  tag: string;
+  value?: string;
+  checked?: boolean;
+  disabled?: boolean;
+  /** Options for <select>, so the model can pick one without opening it. */
+  options?: string[];
+  /** Locator hints the compiler uses to re-find this element later. Never shown to the model. */
+  hints: {
+    htmlId?: string;
+    nameAttr?: string;
+    testId?: string;
+    placeholder?: string;
+    href?: string;
+    type?: string;
+  };
+}
+
+/** A semantic snapshot of the screen: what a pixel screenshot encodes, minus the pixels. */
+export interface Observation {
+  url: string;
+  title: string;
+  elements: ElementInfo[];
+  /** Visible non-interactive text, one line per block (table rows are joined with " | "). */
+  text: string[];
+}
+
+export type Action =
+  | { kind: "click"; id: string }
+  | { kind: "type"; id: string; text: string; submit?: boolean }
+  | { kind: "select"; id: string; option: string }
+  | { kind: "navigate"; url: string }
+  | { kind: "done"; result: string }
+  | { kind: "fail"; reason: string };
+
+export type TerminalAction = Extract<Action, { kind: "done" | "fail" }>;
+
+export function isTerminal(a: Action): a is TerminalAction {
+  return a.kind === "done" || a.kind === "fail";
+}
+
+export interface ActResult {
+  ok: boolean;
+  error?: string;
+  /** Milliseconds spent waiting for the page to settle after the action. */
+  settleMs: number;
+}
+
+/** A task is a template plus parameters, so a compiled habit can be reused with new values. */
+export interface Task {
+  template: string;
+  params: Record<string, string>;
+  /** Where to start. */
+  startUrl: string;
+}
+
+export function renderGoal(task: Task): string {
+  return task.template.replace(/\{(\w+)\}/g, (_, k: string) => task.params[k] ?? `{${k}}`);
+}
+
+/** Token and call accounting, so every claim about cost is measured rather than asserted. */
+export interface Usage {
+  modelCalls: number;
+  inputTokens: number;
+  cacheReadTokens: number;
+  cacheWriteTokens: number;
+  outputTokens: number;
+  /** Estimated tokens of observation text sent (chars / 4); useful for offline policies. */
+  observationTokensEst: number;
+}
+
+export function emptyUsage(): Usage {
+  return {
+    modelCalls: 0,
+    inputTokens: 0,
+    cacheReadTokens: 0,
+    cacheWriteTokens: 0,
+    outputTokens: 0,
+    observationTokensEst: 0,
+  };
+}
+
+export function addUsage(a: Usage, b: Partial<Usage>): Usage {
+  return {
+    modelCalls: a.modelCalls + (b.modelCalls ?? 0),
+    inputTokens: a.inputTokens + (b.inputTokens ?? 0),
+    cacheReadTokens: a.cacheReadTokens + (b.cacheReadTokens ?? 0),
+    cacheWriteTokens: a.cacheWriteTokens + (b.cacheWriteTokens ?? 0),
+    outputTokens: a.outputTokens + (b.outputTokens ?? 0),
+    observationTokensEst: a.observationTokensEst + (b.observationTokensEst ?? 0),
+  };
+}
+
+/** USD per million tokens. Defaults are Claude Opus 5.5 list prices. */
+export interface Pricing {
+  input: number;
+  output: number;
+  cacheRead: number;
+  cacheWrite: number;
+}
+
+export const OPUS_5_5_PRICING: Pricing = { input: 4, output: 20, cacheRead: 0.2, cacheWrite: 5 };
+
+export function costUSD(u: Usage, p: Pricing = OPUS_5_5_PRICING): number {
+  return (
+    (u.inputTokens * p.input +
+      u.outputTokens * p.output +
+      u.cacheReadTokens * p.cacheRead +
+      u.cacheWriteTokens * p.cacheWrite) /
+    1_000_000
+  );
+}
+
+export const estimateTokens = (s: string): number => Math.ceil(s.length / 4);
