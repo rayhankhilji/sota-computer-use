@@ -1,5 +1,52 @@
 # Benchmark results (December 2026)
 
+## Odysseys2: long live-web tasks (15-task test split)
+
+[Odysseys2](https://odysseys.dev) has 100 long tasks on the live web, typically 10–60 minutes each, such as "compare every laptop on two Amazon results pages and build a workbook". Each task has a rubric of about 10 items, 982 items in all. The published score for a run is 100 × items met ÷ items, or 0 if the judge suspects fabrication.
+
+**How we ran it.** The release includes the tasks, the rubrics, the judge's exact system prompt and the scoring rule, but no runner, so we wrote `eval/odysseys/run.ts`.
+- **Split.** A seeded shuffle, fixed before any run, chose 15 test tasks stratified by category and 3 separate dev tasks. Published Opus 5.5 averages 69.1 on these 15 and 71.2 on all 100.
+- **Tuning.** We tuned the harness only on the dev tasks, then froze it and ran each test task once.
+- **Agent.** Claude Opus 5.5 at effort `high`, as in the published BrowserCode runs. Limits: 60 minutes, as published, and $6 of model spend per task.
+- **Judge.** We use the released prompt byte for byte, with the published deterministic scoring. Each judge gets the numbered trajectory (actions, tool results, the page observations the agent received), the deliverable files and step-labelled screenshots. **Our judge is Claude Opus 5.5, not the official GPT-5.6 Luna** (it costs about $1 per task), so the scores are close to the official grading but not identical.
+- **Browser and network.** One headless Chromium in a cloud container with a datacenter IP. The published runs used Browser Use Cloud browsers. Google, DuckDuckGo, Yelp (DataDome), a Cloudflare-protected court docket and Dealroom blocked us. We never try to get past a bot wall; the agent logs the block and uses another legitimate route.
+
+**What the harness adds for long tasks** (`src/tools/`):
+- a workspace where the agent writes `PLAN.md` and its deliverables (CSV, Markdown); the files also act as memory that survives context compaction;
+- `read_pages`: up to 30 URLs read in parallel in background tabs by Claude Haiku 5.5, about 1/40 of Opus's price, with verbatim quotes. It reads PDFs with page citations;
+- server-side compaction;
+- a cost budget and a deadline, with warnings and a final turn to deliver;
+- a review pass against `PLAN.md` and the files before `done` is accepted.
+
+| | All 15 | Without the 2 blocked tasks | Perfect runs | Median minutes |
+|---|---|---|---|---|
+| **scu (Opus 5.5)** | **64.9** | **71.4** | 0 | **17** |
+| Opus 5.5, BrowserCode high (published) | 69.1 | 69.7 | 1 | 30 |
+| GPT-6 Astra (published) | 83.5 | 85.6 | 6 | 30 |
+| Grok 4.7, BrowserCode high (published) | 62.0 | 63.1 | 1 | 24 |
+| GPT-5.6 Luna, BrowserCode high (published) | 61.0 | 67.0 | 1 | 13 |
+
+**Paired with the same model:**
+- Against Opus 5.5 in BrowserCode, our mean is −4.1 points on all 15 tasks, with a 95% interval of ±16.2.
+- Without the 2 blocked tasks it's +1.8 (±16.0).
+- **We read this as level with the same model in BrowserCode, not better.**
+- We used about 60% of BrowserCode's median time.
+- We spent $4.07 per task on the agent and about $1 on judging.
+- Per-task results: [`eval/results/ody2-test.md`](../eval/results/ody2-test.md).
+
+**What the judge's findings showed:**
+- **No perfect runs.** Almost every task lost one or two items to self-inflicted errors: rows breaking the agent's own stated rules, derived values presented as observed, a known error left unfixed.
+- **Blocks cut both ways.** The Maryland rate-case docket was behind Cloudflare, so the agent scored 20 against Opus's 80. On a dev task where Yelp blocked every page, documenting the block honestly scored 100, because that rubric accepts empty tables in that case. We report the score both with and without blocked tasks.
+- **Two harness bugs, both fixed after the test run:**
+  - The Haiku reader said "not on page" for two prices that load late.
+  - One run ended when the agent's own script crashed its tab. We scored it as it stood, with no re-run.
+- **Dev iterations** (dev tasks only):
+  - The first version quit early and sometimes wrote inferred values as observed, which the judge zeroed as suspected fabrication.
+  - Fixes: whole-scope coverage, labelling derived values, deliverable skeletons created first, progress reminders, and page observations included in the trace so the judge can see what the agent saw.
+  - Effect: one dev task went from 50 to 90, and another from 0 (zeroed) to 40.
+
+**What we did not run:** Cua Driver Bench. It measures a macOS desktop-control layer (MCP tools driving native apps), not a browser, so there's nothing comparable to run in this Linux container.
+
 ## WebArena-Verified, hard subset
 
 [WebArena-Verified](https://github.com/ServiceNow/webarena-verified) is ServiceNow's audited release of WebArena. Every task, reference answer and checker has been reviewed by hand.
