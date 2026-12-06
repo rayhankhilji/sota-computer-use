@@ -51,6 +51,8 @@ export type Action =
   /** Run JavaScript in the page and return its JSON-serialised result. */
   | { kind: "js"; code: string }
   | { kind: "key"; key: string }
+  /** A tool served by the runtime's tool host (workspace files, the page fleet, ...), not by the page. */
+  | { kind: "tool"; name: string; input: Record<string, unknown> }
   | { kind: "done"; result: string }
   | { kind: "fail"; reason: string };
 
@@ -90,6 +92,8 @@ export interface Usage {
   outputTokens: number;
   /** Estimated tokens of observation text sent (chars / 4); useful for offline policies. */
   observationTokensEst: number;
+  /** Already-priced spend on other models (e.g. cheap page readers), in USD. */
+  extraUSD?: number;
 }
 
 export function emptyUsage(): Usage {
@@ -111,6 +115,7 @@ export function addUsage(a: Usage, b: Partial<Usage>): Usage {
     cacheWriteTokens: a.cacheWriteTokens + (b.cacheWriteTokens ?? 0),
     outputTokens: a.outputTokens + (b.outputTokens ?? 0),
     observationTokensEst: a.observationTokensEst + (b.observationTokensEst ?? 0),
+    extraUSD: (a.extraUSD ?? 0) + (b.extraUSD ?? 0),
   };
 }
 
@@ -123,6 +128,8 @@ export interface Pricing {
 }
 
 export const OPUS_5_5_PRICING: Pricing = { input: 4, output: 20, cacheRead: 0.2, cacheWrite: 5 };
+/** Claude Haiku 5.5, prompts of 100K tokens or fewer. */
+export const HAIKU_5_5_PRICING: Pricing = { input: 0.1, output: 0.5, cacheRead: 0.01, cacheWrite: 0.125 };
 
 export function costUSD(u: Usage, p: Pricing = OPUS_5_5_PRICING): number {
   return (
@@ -130,7 +137,8 @@ export function costUSD(u: Usage, p: Pricing = OPUS_5_5_PRICING): number {
       u.outputTokens * p.output +
       u.cacheReadTokens * p.cacheRead +
       u.cacheWriteTokens * p.cacheWrite) /
-    1_000_000
+      1_000_000 +
+    (u.extraUSD ?? 0)
   );
 }
 

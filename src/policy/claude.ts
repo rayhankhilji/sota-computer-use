@@ -10,6 +10,7 @@
  */
 import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
+import type { ToolProvider } from "../tools/host.js";
 import type { Action, Usage } from "../types.js";
 import type { Decision, Extractor, Policy } from "./policy.js";
 
@@ -20,7 +21,25 @@ export interface ClaudeOptions {
   effort?: Effort;
   maxTokens?: number;
   client?: Anthropic;
+  /** Tools served by the runtime (workspace, fleet, ...). */
+  tools?: ToolProvider;
+  /** Long-task mode: planning, files as memory, evidence rules. */
+  longHorizon?: boolean;
+  /** Server-side compaction once the prompt reaches this many input tokens. */
+  compactAt?: number;
 }
+
+const LONG_HORIZON = `
+LONG TASKS
+- Start by writing PLAN.md: a numbered checklist of every explicit requirement in the task: each item or field to record, each deliverable, each rule and each prohibition. Mark items [x] as you finish them and note blockers.
+- Save findings to files as you go (append_file). Your conversation is summarized from time to time, but files are kept whole.
+- Work in bulk: gather the list of things to examine, then read them together with read_pages, rather than visiting pages one at a time.
+- Evidence: every fact you deliver must come from a page you opened in this session (a read_pages quote, read_page text, a run_js result). Never fill values from memory. Mark anything you could not verify, and say why (blocked, not shown, conflicting).
+- Obey the task's prohibitions (stay logged out, no purchases, and so on).
+- If a site blocks you (CAPTCHA, bot check), use another legitimate route (another search engine, a different page or source) and log the block in your deliverables. Never try to defeat the check.
+- Finish: re-read PLAN.md, check every item against your files, fix gaps, then call done with a summary of the findings and the list of deliverable files.`;
+
+const COMPACTION_INSTRUCTIONS = `Summarize the browsing session so far for the agent that continues it. Preserve exactly: the task's requirements and prohibitions; every workspace file written and what it holds; every concrete fact gathered that is not yet in a file (values, names, prices, URLs, dates, counts), verbatim; which sources were blocked or failed and why; the current page; what remains to do, in order. Drop page snapshots and navigation detail that no longer matter.`;
 
 const SYSTEM = `You operate a web browser to complete the user's goal.
 
@@ -43,6 +62,7 @@ Act only through the tools, addressing elements by their [id].
 - When the goal is achieved, call done with the answer the user asked for (or a one-line confirmation). If it is impossible, call fail.
 - For precise data (lists, tables, attributes, counts, dates), run_js with selectors is often one step where scrolling and reading would take many. Combine discovery and extraction in one call.
 - Evidence: verify the outcome after actions (did the filter apply, did the page change?). Check final claims against what you observed: filters, dates, identities, counts. Never fill a value from memory. If something is blocked or not found, say so plainly.
+- Changes (submit, save, post, delete, update): after the action, confirm on the page that the change took effect (a success message, the new value shown, the item gone) before you report it. If it did not, retry another way or report that it failed.
 - Be brief. Do not narrate.`;
 
 const idField = z.string().describe('Element id, e.g. "12" for [12]');
@@ -138,13 +158,22 @@ function toAction(name: ToolName, input: unknown): Action {
 }
 
 function usageOf(u: Anthropic.Beta.BetaUsage): Partial<Usage> {
-  return {
+  const out = {
     modelCalls: 1,
     inputTokens: u.input_tokens,
     outputTokens: u.output_tokens,
     cacheReadTokens: u.cache_read_input_tokens ?? 0,
     cacheWriteTokens: u.cache_creation_input_tokens ?? 0,
   };
+  // Server-side compaction is billed separately and is not in the top-level fields.
+  for (const it of (u.iterations ?? []) as { type?: string; input_tokens?: number; output_tokens?: number; cache_read_input_tokens?: number | null; cache_creation_input_tokens?: number | null }[]) {
+    if (it.type !== "compaction") continue;
+    out.inputTokens += it.input_tokens ?? 0;
+    out.outputTokens += it.output_tokens ?? 0;
+    out.cacheReadTokens += it.cache_read_input_tokens ?? 0;
+    out.cacheWriteTokens += it.cache_creation_input_tokens ?? 0;
+  }
+  return out;
 }
 
 abstract class ClaudeBase {
@@ -159,7 +188,7 @@ abstract class ClaudeBase {
     this.maxTokens = o.maxTokens ?? 16000;
   }
 
-  protected call(system: string, messages: Anthropic.Beta.BetaMessageParam[], tools?: Anthropic.Beta.BetaTool[]) {
+  protected call(system: string, messages: Anthropic.Beta.BetaMessageParam[], tools?: Anthropic.Beta.BetaTool[], compactAt?: number) {
     return this.client.beta.messages.create({
       model: this.model,
       max_tokens: this.maxTokens,
@@ -170,8 +199,12 @@ abstract class ClaudeBase {
       cache_control: { type: "ephemeral" },
       output_config: { effort: this.effort },
       // Opt into server-side refusal fallbacks; the API re-runs a declined request on a fallback model.
-      betas: ["server-side-fallback-2026-07-01"],
+      betas: compactAt ? ["server-side-fallback-2026-07-01", "compact-2026-01-12"] : ["server-side-fallback-2026-07-01"],
       fallbacks: "default",
+      // Long runs: the API summarizes older context server-side once the prompt passes the trigger.
+      ...(compactAt
+        ? { context_management: { edits: [{ type: "compact_20260112" as const, trigger: { type: "input_tokens" as const, value: compactAt }, instructions: COMPACTION_INSTRUCTIONS }] } }
+        : {}),
       messages,
     });
   }
@@ -182,10 +215,18 @@ export class ClaudePolicy extends ClaudeBase implements Policy {
   private messages: Anthropic.Beta.BetaMessageParam[] = [];
   private pending: Anthropic.Beta.BetaToolUseBlock[] = [];
   private nudges = 0;
+  private extra?: ToolProvider;
+  private system: string;
+  private tools: Anthropic.Beta.BetaTool[];
+  private compactAt?: number;
 
   constructor(o: ClaudeOptions = {}) {
     super(o);
     this.name = `claude:${this.model}:${this.effort}`;
+    this.extra = o.tools;
+    this.tools = [...TOOLS, ...(o.tools?.tools ?? [])];
+    this.system = SYSTEM + (o.tools?.guidance ? `\n\n${o.tools.guidance}` : "") + (o.longHorizon ? `\n${LONG_HORIZON}` : "");
+    this.compactAt = o.compactAt;
   }
 
   begin(goal: string, observation: string, context?: string): void {
@@ -210,7 +251,7 @@ export class ClaudePolicy extends ClaudeBase implements Policy {
   }
 
   async decide(): Promise<Decision> {
-    const res = await this.call(SYSTEM, this.messages, TOOLS);
+    const res = await this.call(this.system, this.messages, this.tools, this.compactAt);
     const usage = usageOf(res.usage);
     // Append the full content unchanged: thinking blocks must be passed back as-is.
     this.messages.push({ role: "assistant", content: res.content as Anthropic.Beta.BetaContentBlockParam[] });
@@ -241,8 +282,9 @@ export class ClaudePolicy extends ClaudeBase implements Policy {
     const errors: (string | null)[] = [];
     for (const c of calls) {
       try {
-        if (!(c.name in Schemas)) throw new Error(`unknown tool ${c.name}`);
-        actions.push(toAction(c.name as ToolName, c.input));
+        if (this.extra?.tools.some((t) => t.name === c.name)) actions.push({ kind: "tool", name: c.name, input: (c.input ?? {}) as Record<string, unknown> });
+        else if (!(c.name in Schemas)) throw new Error(`unknown tool ${c.name}`);
+        else actions.push(toAction(c.name as ToolName, c.input));
         errors.push(null);
       } catch (e) {
         errors.push(`INVALID_INPUT: ${e instanceof Error ? e.message.slice(0, 200) : String(e)}`);

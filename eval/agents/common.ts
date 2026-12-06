@@ -46,10 +46,14 @@ export interface EvalAgent {
 /** Saves numbered screenshots (screenshot1.jpg, ...) into the trajectory folder. */
 export class Shots {
   n = 0;
+  /** When each screenshot was taken (epoch ms) and what it shows, by number. */
+  readonly meta: { n: number; t: number; label?: string }[] = [];
   constructor(private dir: string) {}
-  async save(img: Buffer): Promise<void> {
+  async save(img: Buffer, label?: string): Promise<void> {
     await mkdir(this.dir, { recursive: true });
-    await writeFile(join(this.dir, `screenshot${++this.n}.jpg`), img);
+    const n = ++this.n;
+    this.meta.push({ n, t: Date.now(), label });
+    await writeFile(join(this.dir, `screenshot${n}.jpg`), img);
   }
 }
 

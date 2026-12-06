@@ -34,7 +34,8 @@ export class BrowserEnv {
   private stopped = false;
   readonly shots: Shots;
 
-  constructor(outDir: string) {
+  /** intervalMs: periodic screenshots of the active page (0 = only on page loads and explicit snaps). */
+  constructor(outDir: string, private intervalMs = 2000) {
     this.shots = new Shots(outDir);
   }
 
@@ -64,7 +65,7 @@ export class BrowserEnv {
     }
     if (!this.watcher) throw new Error("infra: chromium did not start");
     for (const c of this.watcher.contexts()) this.track(c);
-    this.timer = setInterval(() => void this.snap(), 2000);
+    if (this.intervalMs > 0) this.timer = setInterval(() => void this.snap(), this.intervalMs);
   }
 
   /** Open a URL in the browser's default tab (WebVoyager starts every agent on the task's website). */
@@ -88,12 +89,13 @@ export class BrowserEnv {
     ctx.on("page", watch);
   }
 
-  private async snap(): Promise<void> {
+  /** Screenshot the most recently active page now. */
+  async snap(label?: string): Promise<void> {
     const p = this.active;
     if (!p || p.isClosed() || p.url().startsWith("about:") || this.busy) return;
     this.busy = true;
     try {
-      await this.shots.save(await p.screenshot({ type: "jpeg", quality: 60, scale: "css", timeout: 5000 }));
+      await this.shots.save(await p.screenshot({ type: "jpeg", quality: 60, scale: "css", timeout: 5000 }), label);
     } catch {
       // mid-navigation or closed; the next tick retries
     } finally {

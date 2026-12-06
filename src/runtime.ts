@@ -15,6 +15,7 @@
  */
 import { induce, type ApiProgram } from "./network/induce.js";
 import { runBatch, type ItemOutcome } from "./network/execute.js";
+import type { ToolHost } from "./tools/host.js";
 import type { ApiLibrary } from "./network/library.js";
 import { TrafficRecorder } from "./network/traffic.js";
 import { renderDelta, renderFull, samePage } from "./perception/render.js";
@@ -98,6 +99,28 @@ export interface RuntimeOptions {
   deadlineMs?: number;
   /** Induced API programs. Omit to disable the network tier. */
   api?: ApiLibrary;
+  /** Runtime-served tools (workspace, page fleet, ...) the policy may call. */
+  tools?: ToolHost;
+  /** Stop spending after this many dollars: warn at 75%, force delivery at 100%. */
+  budgetUSD?: number;
+  /**
+   * Called on the first `done`: return a message to make the agent review its
+   * work once more before finishing, or undefined to accept.
+   */
+  doneGate?: (result: string) => Promise<string | undefined>;
+  /** Every policy turn, for trajectories and judges. */
+  onTrace?: (e: TraceEntry) => void;
+}
+
+export interface TraceEntry {
+  turn: number;
+  tMs: number;
+  /** The model's visible reasoning for this turn, if any. */
+  thought?: string;
+  actions: string[];
+  results: string[];
+  url: string;
+  costUSD: number;
 }
 
 export interface BatchReport {
@@ -396,9 +419,18 @@ export class Runtime {
     const maxTurns = this.opts.maxTurns ?? 25;
 
     const t0 = performance.now();
+    const spent = () => costUSD(m.usage, this.opts.pricing);
+    let forced = false; // a final "deliver now" has been sent
+    let warnedBudget = false;
+    let warnedDeadline = false;
+    let gated = false;
     for (let turn = 0; turn < maxTurns; turn++) {
-      if (this.opts.deadlineMs && performance.now() - t0 > this.opts.deadlineMs) {
-        return { terminal: { kind: "fail", reason: `deadline (${this.opts.deadlineMs}ms) reached` }, steps, finalObs: obs };
+      const elapsed = performance.now() - t0;
+      // Hard stops leave one grace turn after the forced-delivery message.
+      const overDeadline = this.opts.deadlineMs !== undefined && elapsed > this.opts.deadlineMs;
+      const overBudget = this.opts.budgetUSD !== undefined && spent() > this.opts.budgetUSD;
+      if ((overDeadline || overBudget) && (forced || turn === 0)) {
+        return { terminal: { kind: "fail", reason: overDeadline ? `deadline (${this.opts.deadlineMs}ms) reached` : `budget ($${this.opts.budgetUSD}) reached` }, steps, finalObs: obs };
       }
       const d = await policy.decide();
       m.usage = addUsage(m.usage, d.usage);
@@ -414,8 +446,27 @@ export class Runtime {
           continue;
         }
         if (isTerminal(a)) {
+          if (a.kind === "done" && this.opts.doneGate && !gated && !forced) {
+            gated = true;
+            const review = await this.opts.doneGate(a.result);
+            if (review) {
+              m.history.push(`${describe(a)} -> sent back for review`);
+              results.push(review);
+              skip = "skipped";
+              continue;
+            }
+          }
           terminal = a;
           results.push("ok");
+          continue;
+        }
+        if (a.kind === "tool") {
+          const out = this.opts.tools
+            ? await this.opts.tools.run(a.name, a.input)
+            : { output: `error: no tool ${a.name} in this runtime` };
+          if (out.usage) m.usage = addUsage(m.usage, out.usage);
+          m.history.push(describe(a));
+          results.push(out.output);
           continue;
         }
         if (a.kind === "read" || a.kind === "js") {
@@ -464,12 +515,34 @@ export class Runtime {
         if (!samePage(obs, after) && i < d.actions.length - 1) skip = "skipped: the page changed before this action ran";
         obs = after;
       }
+      this.opts.onTrace?.({
+        turn: turn + 1,
+        tMs: Math.round(performance.now() - t0),
+        thought: d.note,
+        actions: d.actions.map(describe),
+        results,
+        url: obs.url,
+        costUSD: spent(),
+      });
       if (terminal) return { terminal, steps, finalObs: obs };
 
       let text = this.opts.deltas === false ? renderFull(obs) : renderDelta(seen, obs);
       const left = maxTurns - turn - 1;
-      if (left === 2)
-        text += "\n\nBUDGET: 2 turns left. Deliver now: call done with the best answer you have verified on the pages you saw (say plainly what you could not verify), or fail. No more browsing.";
+      const now = performance.now() - t0;
+      const outOfTime = !!this.opts.deadlineMs && now > this.opts.deadlineMs;
+      const outOfMoney = !!this.opts.budgetUSD && spent() > this.opts.budgetUSD;
+      const DELIVER =
+        " Deliver now: make sure every deliverable is saved, then call done with the best answer you have verified (say plainly what you could not verify). No more browsing.";
+      if (!forced && (left <= 2 || outOfTime || outOfMoney)) {
+        forced = true;
+        text += `\n\nLIMIT REACHED (${outOfMoney ? "cost budget spent" : outOfTime ? "time is up" : `${left} turns left`}).${DELIVER}`;
+      } else if (!warnedDeadline && this.opts.deadlineMs && now > this.opts.deadlineMs * 0.8) {
+        warnedDeadline = true;
+        text += `\n\nTIME: about ${Math.max(1, Math.round((this.opts.deadlineMs - now) / 60000))} minutes left. Finish the most important remaining items, save results to files, and plan to finish.`;
+      } else if (!warnedBudget && this.opts.budgetUSD && spent() > this.opts.budgetUSD * 0.75) {
+        warnedBudget = true;
+        text += "\n\nCOST: 75% of this task's budget is spent. Finish the most important remaining items, save results to files, and plan to finish.";
+      }
       seen = obs;
       m.perceive(text, obs);
       policy.feedback(results, text, obs);
@@ -528,5 +601,9 @@ function describe(a: Action): string {
       return `done(${JSON.stringify(a.result)})`;
     case "fail":
       return `fail(${JSON.stringify(a.reason)})`;
+    case "tool": {
+      const j = JSON.stringify(a.input);
+      return `${a.name}(${j.length > 300 ? j.slice(0, 300) + "…" : j})`;
+    }
   }
 }

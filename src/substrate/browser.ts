@@ -52,6 +52,7 @@ export class BrowserSubstrate {
   private inflight = new Map<object, number>();
   private lastNetworkActivity = 0;
   readonly settleOptions: SettleOptions;
+  private bgOpening = 0;
   /** XHR/fetch traffic, kept for network-layer compilation. */
   readonly network: NetworkRecord[] = [];
 
@@ -71,7 +72,14 @@ export class BrowserSubstrate {
     });
     await this.context.addInitScript(SETTLE_PROBE_SCRIPT);
     // If something still opens a new tab, follow it: the agent always acts on the newest page.
-    this.context.on("page", (p) => this.attach(p));
+    // Background tabs opened by the runtime itself (the page fleet) are not followed.
+    this.context.on("page", (p) => {
+      if (this.bgOpening > 0) {
+        this.bgOpening--;
+        return;
+      }
+      this.attach(p);
+    });
     this.attach(await this.context.newPage());
   }
 
@@ -97,6 +105,14 @@ export class BrowserSubstrate {
       if (rec) rec.status = res.status();
     });
     page.on("dialog", (d) => void d.dismiss().catch(() => {}));
+  }
+
+  /** A tab the agent does not follow: for reading pages in parallel without moving the agent's own page. */
+  async openBackground(): Promise<Page> {
+    this.bgOpening++;
+    const p = await this.context.newPage();
+    p.on("dialog", (d) => void d.dismiss().catch(() => {}));
+    return p;
   }
 
   async close(): Promise<void> {
