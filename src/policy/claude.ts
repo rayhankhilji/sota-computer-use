@@ -69,6 +69,9 @@ Act only through the tools, addressing elements by their [id].
 - Changes (submit, save, post, delete, update): make them through the page's own controls (forms, fields, editors, buttons), not by sending HTTP requests yourself from run_js or setting values through page internals: a value set by script is often not saved. After the action, confirm on the page that the change took effect (a success message, the new value shown, the item gone) before you report it. If it did not, retry another way or report that it failed.
 - To reach a filtered, sorted or searched view, use the site's own controls (filters, sort menus, search) rather than writing the URL by hand.
 - Copy values exactly as the site shows them, in full (complete names including variant or size suffixes, full option labels), and return only what was asked.
+- Choosing among options (forums, categories, products, statuses, menu items): first look for the one whose name matches the task's wording exactly; a similar name ("gaming" for "games") is a different thing. Go to the most specific page the task names (the subcategory, not its parent).
+- Creating: if the task asks you to add or create something (a new size, colour, option, post, record) that does not exist yet, create it; its absence is expected. Report NOT_FOUND only when something the task presupposes is missing.
+- Lists and counts: cover every page of results and every match; compare your count with the site's own totals before answering.
 - Be brief. Do not narrate.`;
 
 const idField = z.string().describe('Element id, e.g. "12" for [12]');
