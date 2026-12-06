@@ -102,7 +102,7 @@ export function splits(tasks: OdyTask[]): { dev: string[]; test: string[] } {
 // ---------------------------------------------------------------- agent
 
 const goalText = (t: OdyTask) =>
-  `${t.instruction}\n\n(Today is ${today()}. Start from ${t.start_url}. Save every deliverable the task asks for as a file in your workspace (tables as CSV, reports as Markdown). When finished, call done with a summary of the findings and the list of files.)\n${AUTONOMY}`;
+  `${t.instruction}\n\n(Today is ${today()}. Start from ${t.start_url}. You have up to ${a.minutes} minutes for this task: spend them on completeness and checking, not on finishing fast. Save every deliverable the task asks for as a file in your workspace (tables as CSV, reports as Markdown). When finished, call done with a summary of the findings and the list of files.)\n${AUTONOMY}`;
 
 async function runAgent(t: OdyTask, dir: string) {
   await mkdir(dir, { recursive: true });
@@ -147,7 +147,7 @@ async function runAgent(t: OdyTask, dir: string) {
             "PLAN.md:",
             plan.slice(0, 6000),
             "",
-            "Check the task's requirements one by one against these files: every requested deliverable exists; every requested field is filled from evidence you saw in this session or explicitly marked unverified with the reason; counts, orders and totals are consistent; prohibitions were obeyed. Fix what is missing or wrong (read_file to check, write_file to fix), then call done again with the summary and file list.",
+            "Check the task's requirements one by one against these files: every requested deliverable exists; the whole scope is covered (no reachable page, entry, submenu or section skipped: if one was, go and do it now); every value is copied exactly from evidence you saw in this session or explicitly marked unverified with the reason; derived or assumed values are labelled as such, never as observed; counts, orders and totals are consistent; prohibitions were obeyed. Fix what is missing or wrong (read_file to check, write_file to fix, browse for missing data), then call done again with the summary and file list.",
           ].join("\n");
         },
       },
@@ -226,7 +226,7 @@ async function buildEvidence(t: OdyTask, dir: string) {
     e.actions.forEach((act, i) => {
       lines.push(`action: ${act}`);
       const res = e.results[i];
-      if (res !== undefined) lines.push(`result: ${clipMiddle(res, act.startsWith("read_pages") ? 40_000 : 8_000)}`);
+      if (res !== undefined) lines.push(`result: ${clipMiddle(res, act.startsWith("read_pages") ? 40_000 : 16_000)}`);
     });
     return lines.join("\n");
   });

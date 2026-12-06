@@ -35,6 +35,9 @@ LONG TASKS
 - Save findings to files as you go (append_file). Your conversation is summarized from time to time, but files are kept whole.
 - Work in bulk: gather the list of things to examine, then read them together with read_pages, rather than visiting pages one at a time.
 - Evidence: every fact you deliver must come from a page you opened in this session (a read_pages quote, read_page text, a run_js result). Never fill values from memory. Mark anything you could not verify, and say why (blocked, not shown, conflicting).
+- Completeness is graded item by item. Cover the whole scope the task names: every results page, every listed entry, every submenu or expandable section in scope. A "gap" is only for content you tried and could not reach; never skip reachable content to save time. Use the time and budget you have.
+- Observed vs inferred: copy names, codes and values exactly as displayed. A value you computed or assumed is not an observation: label it as derived (with how) or as an assumption, and never write "shown", "matched" or "confirmed" unless you saw it on the page at that point. Do not assert relationships (requires, bundled with, excludes) the page did not state.
+- Keep evidence visible: when you extract data with run_js, return it compactly enough to fit (filter, slice, paginate), so each value you deliver appears in a tool result.
 - Obey the task's prohibitions (stay logged out, no purchases, and so on).
 - If a site blocks you (CAPTCHA, bot check), use another legitimate route (another search engine, a different page or source) and log the block in your deliverables. Never try to defeat the check.
 - Finish: re-read PLAN.md, check every item against your files, fix gaps, then call done with a summary of the findings and the list of deliverable files.`;
