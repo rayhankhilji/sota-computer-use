@@ -137,11 +137,16 @@ async function runAgent(t: OdyTask, dir: string) {
           if (img) await env.shots.save(img, sub.page.url());
         },
         onTrace: (e: TraceEntry) => void appendFile(trace, JSON.stringify({ ...e, at: Date.now() }) + "\n"),
-        doneGate: async () => {
+        doneGate: async (_result, st) => {
+          // One review always; a second only if under half the time and budget is used.
+          const early = st.spentUSD < budget / 2 && st.elapsedMs < (Number(a.minutes) * 60_000) / 2;
+          if (st.reviews >= 2 || (st.reviews === 1 && !early)) return undefined;
           const files = await ws.list();
           const plan = await readFile(join(ws.dir, "PLAN.md"), "utf8").catch(() => "(no PLAN.md)");
           return [
-            "REVIEW BEFORE FINISHING (once). Your workspace files:",
+            st.reviews === 0
+              ? "REVIEW BEFORE FINISHING. Your workspace files:"
+              : `SECOND REVIEW: you have used under half of your time and budget (${Math.round(st.elapsedMs / 60000)} of ${a.minutes} minutes). Use them: close the remaining gaps (scope not covered, values marked unverified that could be verified, thin sections) before finishing. Your workspace files:`,
             ...files.map((f) => `- ${f.path} (${f.size} bytes)`),
             "",
             "PLAN.md:",

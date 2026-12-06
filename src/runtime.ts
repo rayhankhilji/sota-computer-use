@@ -104,10 +104,10 @@ export interface RuntimeOptions {
   /** Stop spending after this many dollars: warn at 75%, force delivery at 100%. */
   budgetUSD?: number;
   /**
-   * Called on the first `done`: return a message to make the agent review its
-   * work once more before finishing, or undefined to accept.
+   * Called on each `done` (until a forced delivery): return a message to make
+   * the agent review its work before finishing, or undefined to accept.
    */
-  doneGate?: (result: string) => Promise<string | undefined>;
+  doneGate?: (result: string, state: { reviews: number; spentUSD: number; elapsedMs: number }) => Promise<string | undefined>;
   /** Every policy turn, for trajectories and judges. */
   onTrace?: (e: TraceEntry) => void;
 }
@@ -426,7 +426,7 @@ export class Runtime {
     let forcedAt = 0;
     let warnedBudget = false;
     let warnedDeadline = false;
-    let gated = false;
+    let reviews = 0;
     for (let turn = 0; turn < maxTurns; turn++) {
       const elapsed = performance.now() - t0;
       // Hard stops leave one grace turn after the forced-delivery message.
@@ -451,10 +451,10 @@ export class Runtime {
           continue;
         }
         if (isTerminal(a)) {
-          if (a.kind === "done" && this.opts.doneGate && !gated && !forced) {
-            gated = true;
-            const review = await this.opts.doneGate(a.result);
+          if (a.kind === "done" && this.opts.doneGate && !forced) {
+            const review = await this.opts.doneGate(a.result, { reviews, spentUSD: spent(), elapsedMs: performance.now() - t0 });
             if (review) {
+              reviews++;
               m.history.push(`${describe(a)} -> sent back for review`);
               results.push(review);
               skip = "skipped";
