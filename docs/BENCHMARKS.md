@@ -101,6 +101,36 @@ The most common failure is reporting success without checking the outcome. A ver
 
 Reproduce: `eval/webarena/run.ts` (`--agent scu` or `--agent claude-computer-use`), `eval/webarena/report.ts`. Per-task results: [`eval/results/wav-hard.json`](../eval/results/wav-hard.json), [`eval/results/wav-hard.md`](../eval/results/wav-hard.md).
 
+### Harness v2/v3: write receipts and answer review (December 2026)
+
+**What changed.**
+- **Write receipts.** The substrate records every write request: POST, PUT and DELETE, plain form submits included. After each turn the agent sees what the page actually sent to the server, with decoded fields and status codes.
+- **Review.** A claimed change is checked against that write log before the answer is accepted.
+- **Rules.** Change things through the page's own controls rather than hand-built requests. Reach filtered or sorted views with the site's own controls. Copy values in full. Take the closest option when none matches exactly. Lists must cover every page.
+
+**How we tested it.** The changes were designed from the hard-subset failures, so the hard subset is no longer a clean test. For a clean test we ran the old (v1) and new harness on **two seeded random samples of 60 WebArena-Verified tasks outside the hard subset**, drawn on our three sites and never examined: [`eval/webarena/unseenA-tasks.json`](../eval/webarena/unseenA-tasks.json) and [`unseenB-tasks.json`](../eval/webarena/unseenB-tasks.json). Both use the official evaluator, the same model (Opus 5.5 at medium effort) and the same limits.
+
+| Set | v1 | v2/v3 | Only v1 passed | Only new passed | $/task v1 → new | Median time |
+|---|---|---|---|---|---|---|
+| Unseen A (60), v2 | 75.0% | **78.3%** | 1 | 3 | $0.064 → $0.091 | 18 s → 24 s |
+| Unseen B (60), v3 | 78.3% | **80.0%** | 0 | 1 | $0.070 → $0.094 | 21 s → 23 s |
+| **Both unseen (120)** | 76.7% | **79.2%** | 1 | 4 | | |
+| Hard subset (158; changes designed from its failures) | 74.1% | **77.2%** | 6 | 11 | $0.085 → $0.115 | 24 s → 28 s |
+
+**The gain is real but small:** +2.5 points on unseen tasks, not statistically significant (McNemar p ≈ 0.4).
+- Lookups improved the most: 74% to 85% on the hard subset.
+- Changes did not improve.
+- The changes that still fail are mostly hard for everyone. Claude computer use fails them as well, and several hinge on checker-specific expectations:
+  - per-item saves rather than the admin's bulk actions;
+  - a duplicated review title kept twice in one task and dropped in another;
+  - a contact form the task says not to submit, but whose checker expects a submit request.
+- **One rule backfired.** "Prefer the exact name" made the agent refuse a "games forum" task, because the forum is actually named "gaming". We replaced it with "take the closest match", and v3 uses that version.
+
+**For context** (other agents' numbers are self-reported, on different subsets, and not directly comparable):
+- The only published hard-258 score we found is **38.4%** (SKILL.nb, arXiv 2606.08049), on all six sites.
+- The best full-812 scores we found are 73.9% (NorthCUA-Pro), 71.6% (GPT-6 Astra) and 70.3% (Opus 5.5) (NorthCUA report, arXiv 2611.02102).
+- Our 77–80% is on three of the six sites. GitLab, Map, Wikipedia and most cross-site tasks were not run, and those are the hardest groups for every published agent.
+
 ## WebVoyager
 
 Three ways of putting **the same model** (`claude-opus-5-5`, effort `medium`) on the web, run head to head on live WebVoyager tasks:
