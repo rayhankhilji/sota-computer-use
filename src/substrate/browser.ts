@@ -204,9 +204,21 @@ export class BrowserSubstrate {
         return await this.page.evaluate(snapshotInPage);
       } catch (e) {
         if (attempt >= 3) throw e;
-        await this.settle();
+        if (isDeadPage(e)) await this.recover();
+        else await this.settle();
       }
     }
+  }
+
+  /**
+   * The tab crashed or was closed (a runaway page script, out of memory):
+   * open a fresh tab at the same URL so the run can continue.
+   */
+  async recover(): Promise<void> {
+    const url = this.page.url();
+    await this.page.close().catch(() => {});
+    this.attach(await this.context.newPage());
+    if (/^https?:/.test(url)) await this.goto(url).catch(() => {});
   }
 
   /** Evaluate `code` (a function body; `return` a value) in the page; JSON result, capped. */
@@ -295,6 +307,10 @@ export class BrowserSubstrate {
           return { ok: true, settleMs: 0 };
       }
     } catch (e) {
+      if (isDeadPage(e)) {
+        await this.recover().catch(() => {});
+        return { ok: false, error: "the tab crashed (page script or memory); it was reopened at the same URL. Use smaller scripts.", settleMs: 0 };
+      }
       return { ok: false, error: firstLine(e), settleMs: 0 };
     }
     const settleMs = await this.settle();
@@ -309,6 +325,10 @@ export function normalizeKey(k: string): string {
     .split("+")
     .map((p) => KEY_ALIASES[p.trim().toLowerCase()] ?? (p.trim().toLowerCase() === "ctrl" ? "Control" : p.trim()))
     .join("+");
+}
+
+function isDeadPage(e: unknown): boolean {
+  return /Target crashed|Target page, context or browser has been closed|Page crashed/i.test(e instanceof Error ? e.message : String(e));
 }
 
 function firstLine(e: unknown): string {

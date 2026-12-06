@@ -198,6 +198,14 @@ export class Fleet implements ToolProvider {
         ) {
           await page.waitForTimeout(1000);
         }
+        // Late-rendered content (prices, stock, reviews): wait until the text stops growing.
+        let len = -1;
+        for (let w = 0; w < 8000; w += 1000) {
+          const cur = await page.evaluate(() => document.body?.innerText.length ?? 0).catch(() => 0);
+          if (cur === len && cur > 200) break;
+          len = cur;
+          await page.waitForTimeout(1000);
+        }
         title = await page.title().catch(() => "");
         finalUrl = page.url();
         body = await page.evaluate(pageDumpInPage);
