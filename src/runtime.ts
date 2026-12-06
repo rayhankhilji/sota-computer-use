@@ -121,6 +121,8 @@ export interface TraceEntry {
   results: string[];
   url: string;
   costUSD: number;
+  /** The page observation the agent received after this turn (snapshot or delta). */
+  observation?: string;
 }
 
 export interface BatchReport {
@@ -421,6 +423,7 @@ export class Runtime {
     const t0 = performance.now();
     const spent = () => costUSD(m.usage, this.opts.pricing);
     let forced = false; // a final "deliver now" has been sent
+    let forcedAt = 0;
     let warnedBudget = false;
     let warnedDeadline = false;
     let gated = false;
@@ -429,7 +432,9 @@ export class Runtime {
       // Hard stops leave one grace turn after the forced-delivery message.
       const overDeadline = this.opts.deadlineMs !== undefined && elapsed > this.opts.deadlineMs;
       const overBudget = this.opts.budgetUSD !== undefined && spent() > this.opts.budgetUSD;
-      if ((overDeadline || overBudget) && (forced || turn === 0)) {
+      // After "deliver now", allow a few turns to write files, within 120% of the budget.
+      const graceOver = forced && (turn - forcedAt >= 3 || (this.opts.budgetUSD !== undefined && spent() > this.opts.budgetUSD * 1.2));
+      if ((overDeadline || overBudget) && (graceOver || turn === 0)) {
         return { terminal: { kind: "fail", reason: overDeadline ? `deadline (${this.opts.deadlineMs}ms) reached` : `budget ($${this.opts.budgetUSD}) reached` }, steps, finalObs: obs };
       }
       const d = await policy.decide();
@@ -515,7 +520,7 @@ export class Runtime {
         if (!samePage(obs, after) && i < d.actions.length - 1) skip = "skipped: the page changed before this action ran";
         obs = after;
       }
-      this.opts.onTrace?.({
+      const traced = {
         turn: turn + 1,
         tMs: Math.round(performance.now() - t0),
         thought: d.note,
@@ -523,8 +528,11 @@ export class Runtime {
         results,
         url: obs.url,
         costUSD: spent(),
-      });
-      if (terminal) return { terminal, steps, finalObs: obs };
+      };
+      if (terminal) {
+        this.opts.onTrace?.(traced);
+        return { terminal, steps, finalObs: obs };
+      }
 
       let text = this.opts.deltas === false ? renderFull(obs) : renderDelta(seen, obs);
       const left = maxTurns - turn - 1;
@@ -535,14 +543,21 @@ export class Runtime {
         " Deliver now: make sure every deliverable is saved, then call done with the best answer you have verified (say plainly what you could not verify). No more browsing.";
       if (!forced && (left <= 2 || outOfTime || outOfMoney)) {
         forced = true;
+        forcedAt = turn;
         text += `\n\nLIMIT REACHED (${outOfMoney ? "cost budget spent" : outOfTime ? "time is up" : `${left} turns left`}).${DELIVER}`;
       } else if (!warnedDeadline && this.opts.deadlineMs && now > this.opts.deadlineMs * 0.8) {
         warnedDeadline = true;
         text += `\n\nTIME: about ${Math.max(1, Math.round((this.opts.deadlineMs - now) / 60000))} minutes left. Finish the most important remaining items, save results to files, and plan to finish.`;
       } else if (!warnedBudget && this.opts.budgetUSD && spent() > this.opts.budgetUSD * 0.75) {
         warnedBudget = true;
-        text += "\n\nCOST: 75% of this task's budget is spent. Finish the most important remaining items, save results to files, and plan to finish.";
+        text += "\n\nCOST: 75% of this task's budget is spent. Make sure every deliverable file exists now (even if partial), then finish the most important remaining items and plan to finish.";
+      } else if ((turn + 1) % 10 === 0 && (this.opts.deadlineMs || this.opts.budgetUSD)) {
+        const parts = [];
+        if (this.opts.deadlineMs) parts.push(`${Math.round(now / 60000)} of ${Math.round(this.opts.deadlineMs / 60000)} minutes used`);
+        if (this.opts.budgetUSD) parts.push(`${Math.round((100 * spent()) / this.opts.budgetUSD)}% of the cost budget used`);
+        text += `\n\nPROGRESS: ${parts.join(", ")}.`;
       }
+      this.opts.onTrace?.({ ...traced, observation: text });
       seen = obs;
       m.perceive(text, obs);
       policy.feedback(results, text, obs);

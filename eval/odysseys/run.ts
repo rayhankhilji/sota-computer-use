@@ -37,8 +37,8 @@ const { values: a } = parseArgs({
     tasks: { type: "string" },
     data: { type: "string", default: process.env.ODY2_DIR ?? "/tmp/claude-0/s/020997400364/scratchpad/ody2" },
     model: { type: "string", default: "claude-opus-5-5" },
-    effort: { type: "string", default: "medium" },
-    budget: { type: "string", default: "4" },
+    effort: { type: "string", default: "high" },
+    budget: { type: "string", default: "6" },
     minutes: { type: "string", default: "60" },
     "max-turns": { type: "string", default: "300" },
     "judge-model": { type: "string", default: "claude-opus-5-5" },
@@ -228,6 +228,7 @@ async function buildEvidence(t: OdyTask, dir: string) {
       const res = e.results[i];
       if (res !== undefined) lines.push(`result: ${clipMiddle(res, act.startsWith("read_pages") ? 40_000 : 16_000)}`);
     });
+    if (e.observation) lines.push(`page observation after this step:\n${clipMiddle(e.observation, 6_000)}`);
     return lines.join("\n");
   });
   const trajectory = clipMiddle(steps.join("\n\n"), 450_000);

@@ -32,6 +32,7 @@ export interface ClaudeOptions {
 const LONG_HORIZON = `
 LONG TASKS
 - Start by writing PLAN.md: a numbered checklist of every explicit requirement in the task: each item or field to record, each deliverable, each rule and each prohibition. Mark items [x] as you finish them and note blockers.
+- Right after PLAN.md, create every deliverable file the task asks for (headers or section skeletons), then fill them as you go, so a usable partial result always exists. Split your effort across all deliverables; never spend it all on one.
 - Save findings to files as you go (append_file). Your conversation is summarized from time to time, but files are kept whole.
 - Work in bulk: gather the list of things to examine, then read them together with read_pages, rather than visiting pages one at a time.
 - Evidence: every fact you deliver must come from a page you opened in this session (a read_pages quote, read_page text, a run_js result). Never fill values from memory. Mark anything you could not verify, and say why (blocked, not shown, conflicting).
