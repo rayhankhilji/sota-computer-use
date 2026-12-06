@@ -41,6 +41,8 @@ const { values: a } = parseArgs({
     "max-turns": { type: "string", default: "50" },
     "deadline-min": { type: "string", default: "15" },
     "no-reset": { type: "boolean", default: false },
+    /** v1 behaviour: no write receipts and no final review. */
+    plain: { type: "boolean", default: false },
   },
 });
 
@@ -141,6 +143,19 @@ async function reset(site: Site): Promise<number> {
     await sleep(2000);
   }
   throw new Error(`site ${site.key} did not come up`);
+}
+
+/** One review before the answer is accepted: what was actually written, and the answer's form. */
+function finalReview(writes: string[]): string {
+  return [
+    "REVIEW BEFORE FINISHING (once). Write requests this task sent to the server:",
+    writes.length ? writes.slice(-25).join("\n") : "NONE: no form was submitted and nothing was saved.",
+    "",
+    "- If the task asked for a change: check that the list above contains it, on the right record, with exactly the requested values (no empty or leftover fields), and that the page now shows it. If it is missing or wrong, make it now through the page's own form, then answer.",
+    "- If the task asked for information: check that values are copied exactly as shown, in full; that only what was asked is returned; that the list is complete (every page, every match) and has no accidental duplicates; and that a search with no match is reported as NOT_FOUND_ERROR, not SUCCESS with empty data.",
+    "- If the task cannot or must not be done, say so with the matching error status.",
+    "Then give your final answer again (same format).",
+  ].join("\n");
 }
 
 /** Render the official prompt template for a task (the Jinja loop over start URLs, done by hand). */
@@ -244,6 +259,8 @@ async function runTask(task: WaTask, sites: Site[], template: string, outDir: st
       compile: false,
       maxTurns: Number(a["max-turns"]),
       deadlineMs: Number(a["deadline-min"]) * 60_000,
+      writeReceipts: !a.plain,
+      doneGate: a.plain ? undefined : async (_result, st) => (st.reviews ? undefined : finalReview(st.writes)),
     });
     r = await rt.run({ template: renderPrompt(template, task) + GOAL_SUFFIX, params: {}, startUrl: startUrlOf(task, sites) });
   } finally {

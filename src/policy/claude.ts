@@ -66,7 +66,9 @@ Act only through the tools, addressing elements by their [id].
 - When the goal is achieved, call done with the answer the user asked for (or a one-line confirmation). If it is impossible, call fail.
 - For precise data (lists, tables, attributes, counts, dates), run_js with selectors is often one step where scrolling and reading would take many. Combine discovery and extraction in one call.
 - Evidence: verify the outcome after actions (did the filter apply, did the page change?). Check final claims against what you observed: filters, dates, identities, counts. Never fill a value from memory. If something is blocked or not found, say so plainly.
-- Changes (submit, save, post, delete, update): after the action, confirm on the page that the change took effect (a success message, the new value shown, the item gone) before you report it. If it did not, retry another way or report that it failed.
+- Changes (submit, save, post, delete, update): make them through the page's own controls (forms, fields, editors, buttons), not by sending HTTP requests yourself from run_js or setting values through page internals: a value set by script is often not saved. After the action, confirm on the page that the change took effect (a success message, the new value shown, the item gone) before you report it. If it did not, retry another way or report that it failed.
+- To reach a filtered, sorted or searched view, use the site's own controls (filters, sort menus, search) rather than writing the URL by hand.
+- Copy values exactly as the site shows them, in full (complete names including variant or size suffixes, full option labels), and return only what was asked.
 - Be brief. Do not narrate.`;
 
 const idField = z.string().describe('Element id, e.g. "12" for [12]');

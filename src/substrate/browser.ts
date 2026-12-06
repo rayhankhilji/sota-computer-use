@@ -27,6 +27,33 @@ export interface NetworkRecord {
   resourceType: string;
   postData?: string;
   status?: number;
+  /** performance.now() when the request was sent. */
+  at?: number;
+}
+
+/** The writes (non-GET requests) in `records`, one readable line each: what the page actually sent. */
+export function describeWrites(records: NetworkRecord[], maxBody = 400): string[] {
+  return records
+    .filter((n) => n.method !== "GET" && n.method !== "HEAD" && n.method !== "OPTIONS")
+    .map((n) => {
+      let path = n.url;
+      try {
+        const u = new URL(n.url);
+        path = u.pathname + u.search;
+      } catch {}
+      let body = n.postData ?? "";
+      if (body && !/^\s*[{[]/.test(body)) {
+        try {
+          const f = new URLSearchParams(body);
+          body = [...f]
+            .filter(([k]) => !/^(form_key|_token|csrf|authenticity_token)$/i.test(k) && !k.includes("[_token]"))
+            .map(([k, v]) => `${k}=${JSON.stringify(v.length > 120 ? v.slice(0, 120) + "…" : v)}`)
+            .join(" ");
+        } catch {}
+      }
+      if (body.length > maxBody) body = body.slice(0, maxBody) + "…";
+      return `${n.method} ${path} -> ${n.status ?? "pending"}${body ? ` | ${body}` : ""}`;
+    });
 }
 
 export interface BrowserOptions {
@@ -91,8 +118,9 @@ export class BrowserSubstrate {
         this.inflight.set(r, performance.now());
         this.lastNetworkActivity = performance.now();
       }
-      if (t === "xhr" || t === "fetch") {
-        this.network.push({ method: r.method(), url: r.url(), resourceType: t, postData: r.postData() ?? undefined });
+      // Reads by script, and every write whatever its type (a plain form POST is a "document" request).
+      if (t === "xhr" || t === "fetch" || r.method() !== "GET") {
+        this.network.push({ method: r.method(), url: r.url(), resourceType: t, postData: r.postData() ?? undefined, at: performance.now() });
       }
     });
     const done = (r: object) => {

@@ -35,7 +35,7 @@ import {
   type Skill,
   type Step,
 } from "./compiler/skill.js";
-import type { BrowserSubstrate } from "./substrate/browser.js";
+import { describeWrites, type BrowserSubstrate } from "./substrate/browser.js";
 import {
   addUsage,
   costUSD,
@@ -107,7 +107,9 @@ export interface RuntimeOptions {
    * Called on each `done` (until a forced delivery): return a message to make
    * the agent review its work before finishing, or undefined to accept.
    */
-  doneGate?: (result: string, state: { reviews: number; spentUSD: number; elapsedMs: number }) => Promise<string | undefined>;
+  doneGate?: (result: string, state: { reviews: number; spentUSD: number; elapsedMs: number; writes: string[] }) => Promise<string | undefined>;
+  /** After each turn, show the agent the write requests (POST/PUT/DELETE) its actions actually sent. */
+  writeReceipts?: boolean;
   /** Every policy turn, for trajectories and judges. */
   onTrace?: (e: TraceEntry) => void;
 }
@@ -427,6 +429,8 @@ export class Runtime {
     let warnedBudget = false;
     let warnedDeadline = false;
     let reviews = 0;
+    const netStart = this.sub.network.length;
+    const allWrites = () => describeWrites(this.sub.network.slice(netStart));
     for (let turn = 0; turn < maxTurns; turn++) {
       const elapsed = performance.now() - t0;
       // Hard stops leave one grace turn after the forced-delivery message.
@@ -437,6 +441,7 @@ export class Runtime {
       if ((overDeadline || overBudget) && (graceOver || turn === 0)) {
         return { terminal: { kind: "fail", reason: overDeadline ? `deadline (${this.opts.deadlineMs}ms) reached` : `budget ($${this.opts.budgetUSD}) reached` }, steps, finalObs: obs };
       }
+      const netTurn = this.sub.network.length;
       const d = await policy.decide();
       m.usage = addUsage(m.usage, d.usage);
       m.turns++;
@@ -452,7 +457,7 @@ export class Runtime {
         }
         if (isTerminal(a)) {
           if (a.kind === "done" && this.opts.doneGate && !forced) {
-            const review = await this.opts.doneGate(a.result, { reviews, spentUSD: spent(), elapsedMs: performance.now() - t0 });
+            const review = await this.opts.doneGate(a.result, { reviews, spentUSD: spent(), elapsedMs: performance.now() - t0, writes: allWrites() });
             if (review) {
               reviews++;
               m.history.push(`${describe(a)} -> sent back for review`);
@@ -535,6 +540,10 @@ export class Runtime {
       }
 
       let text = this.opts.deltas === false ? renderFull(obs) : renderDelta(seen, obs);
+      if (this.opts.writeReceipts) {
+        const w = describeWrites(this.sub.network.slice(netTurn));
+        if (w.length) text += `\n\nWRITES SENT THIS TURN (what the page actually submitted to the server):\n${w.slice(0, 10).join("\n")}${w.length > 10 ? `\n(+${w.length - 10} more)` : ""}`;
+      }
       const left = maxTurns - turn - 1;
       const now = performance.now() - t0;
       const outOfTime = !!this.opts.deadlineMs && now > this.opts.deadlineMs;
